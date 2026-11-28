@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أفق | مبادرة وحملة إعلامية لدعم المشاريع والأفكار</title>
+  <!-- تحميل خطي Cairo و Tajawal للغة العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060F1D',
+              900: '#0A192F',
+              800: '#0F2342',
+              700: '#17325C',
+              600: '#21447A',
+            },
+            gold: {
+              100: '#F9F3E6',
+              200: '#EFE0C2',
+              300: '#DEC391',
+              400: '#C8A96E',
+              500: '#B39051',
+              600: '#94743C',
+            },
+            slateSurface: '#F8FAFC',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -12px rgba(10, 25, 47, 0.14)',
+            goldGlow: '0 10px 30px -5px rgba(200, 169, 110, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #ffffff;
+      color: #0a192f;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .font-body {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    /* خلفية تحريرية ناعمة ونقش هندسي خفيف */
+    .editorial-grid {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(200, 169, 110, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(33, 68, 122, 0.35) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* حركة ظهور ناعمة للعناصر عند التمرير */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* شريط تمرير علوي ذهبي رفيع */
+    #scroll-progress {
+      transform-origin: right center;
+      transform: scaleX(0);
+      transition: transform 0.1s linear;
+    }
+  </style>
+</head>
+<body class="bg-white text-navy-900 antialiased selection:bg-gold-400 selection:text-navy-950">
+
+  <!-- مؤشر تقدم القراءة أعلى الصفحة -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-navy-900/10 pointer-events-none">
+    <div id="scroll-progress" class="h-full w-full bg-gradient-to-l from-gold-300 via-gold-400 to-gold-500"></div>
+  </div>
+
+  <!-- الشريط العلوي للتنقل (Top Navigation Bar) -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-navy-900/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- شعار «أفق» والهوية -->
+        <a href="#hero" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-navy-800 border border-gold-400/50 flex items-center justify-center shadow-inner group-hover:border-gold-300 group-hover:scale-105 transition-all duration-300">
+            <!-- أيقونة SVG تعبر عن الأفق والاتصال -->
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 21H27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 21C9 17.134 12.134 14 16 14C19.866 14 23 17.134 23 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 7V10.5M9.5 9.5L11.5 11.5M22.5 9.5L20.5 11.5" stroke="#DEC391" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M11 25H21" stroke="#DEC391" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-extrabold tracking-tight text-white">أفق</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gold-400/15 text-gold-300 border border-gold-400/30">حملة إعلامية</span>
+            </div>
+            <span class="text-xs text-slate-300 font-body">مبادرة طالبات العلاقات العامة</span>
+          </div>
+        </a>
+
+        <!-- روابط التنقل لسطح المكتب -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-200" aria-label="التنقل الرئيسي">
+          <a href="#pr-role" class="hover:text-gold-300 transition-colors py-2">الدور الاتصالي</a>
+          <a href="#identity-showcase" class="hover:text-gold-300 transition-colors py-2">الهوية والتصاميم</a>
+          <a href="#impact-pillars" class="hover:text-gold-300 transition-colors py-2">أثر المبادرة</a>
+          <a href="#pitch-form" class="px-5 py-2.5 rounded-xl bg-gold-400 text-navy-950 font-bold hover:bg-gold-300 shadow-goldGlow transition-all duration-300">
+            اطلب هويتك الآن
+          </a>
+        </nav>
+
+        <!-- زر قائمة الجوال -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-3 rounded-xl bg-navy-800 text-gold-300 border border-white/10 hover:bg-navy-700 focus:outline-none"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- قائمة الجوال المنسدلة -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#pr-role" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300 font-semibold transition">
+        الدور الخدمي والاتصالي
+      </a>
+      <a href="#identity-showcase" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300 font-semibold transition">
+        الهوية الإعلامية والتصاميم
+      </a>
+      <a href="#impact-pillars" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-300 font-semibold transition">
+        كيف نخدم أصحاب الأفكار
+      </a>
+      <a href="#pitch-form" class="mobile-nav-link block text-center px-4 py-3.5 mt-2 rounded-xl bg-gold-400 text-navy-950 font-bold hover:bg-gold-300 transition">
+        قدّم فكرتك أو اطلب حقيبة الهوية
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الافتتاحي (Hero Section) -->
+    <section id="hero" class="relative bg-navy-900 editorial-grid text-white pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- النص الافتتاحي -->
+          <div class="lg:col-span-7 space-y-7 text-right">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-gold-400/35 text-gold-200 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              <span>مبادرة وحملة إعلامية بأيدي طالبات العلاقات العامة</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-black leading-[1.22] tracking-tight text-white">
+              نمنح الأفكار الطموحة <span class="text-gold-400">أفقاً إعلامياً</span> يليق بحضورها وأثرها
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-slate-300 font-body leading-relaxed max-w-2xl">
+              «أفق» مبادرة وحملة إعلامية نقدمها كطالبات علاقات عامة لدعم رواد الأعمال وأصحاب المشاريع والأفكار الناشئة بتصاميم بصرية وهوية إعلامية متكاملة؛ لنُبرز من خلالها قيمة العلاقات العامة كرسالة اتصالية وخدمة مجتمعية تصنع الفارق.
+            </p>
+
+            <!-- أزرار الدعوة لاتخاذ إجراء -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a
+                href="#pitch-form"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gold-400 text-navy-950 font-extrabold text-base hover:bg-gold-300 shadow-goldGlow transition-all duration-300"
+              >
+                <span>قدّم مشروعك أو فكرتك الآن</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </a>
+
+              <a
+                href="#identity-showcase"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/5 text-white border border-white/15 hover:border-gold-400/50 hover:bg-white/10 font-bold text-base transition-all duration-300"
+              >
+                <span>استكشف باقات الهوية والتصاميم</span>
+              </a>
+            </div>
+
+            <!-- مؤشرات تعبر عن جوهر المبادرة -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-gold-300">هوية متكاملة</p>
+                <p class="text-xs sm:text-sm text-slate-300 font-body mt-1">رسالة وصورة بصرية متناغمة</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-gold-300">رؤية اتصالية</p>
+                <p class="text-xs sm:text-sm text-slate-300 font-body mt-1">ربط المشروع بجمهوره بثقة</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-gold-300">دور خدمي</p>
+                <p class="text-xs sm:text-sm text-slate-300 font-body mt-1">تمكين الأفكار من الانطلاق</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة تحريرية بصرية تبرز روح «أفق» -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl bg-gradient-to-b from-navy-800 to-navy-950 border border-gold-400/30 p-6 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-gold-300 font-bold">ملف الحملة الإعلامية</span>
+                  <h2 class="text-xl font-extrabold text-white mt-1">مبادرة «أفق»</h2>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-300 font-black text-lg">
+                  أفق
+                </div>
+              </div>
+
+              <div class="space-y-4 my-6">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-gold-400/20 text-gold-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-white">صوت إعلامي واضح</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 font-body mt-0.5 leading-relaxed">
+                      صياغة الرسالة الإعلامية للمشروع بلغة قريبة من الجمهور ومقنعة.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-gold-400/20 text-gold-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-white">تصاميم وهوية متماسكة</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 font-body mt-0.5 leading-relaxed">
+                      قوالب ومنصات بصرية تعكس أصالة الفكرة وتمنحها ظهوراً احترافياً.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gold-400/10 border border-gold-400/30 flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-gold-400 text-navy-950 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-gold-200">علاقات عامة تخدم المجتمع</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 font-body mt-0.5 leading-relaxed">
+                      تطبيق عملي يبرز دور التخصص في بناء الثقة وخدمة أصحاب المبادرات.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300 font-body">
+                <span>مفتوح لأصحاب المشاريع والأفكار</span>
+                <span class="text-gold-300 font-bold">هوية • اتصال • أثر</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم إبراز الدور الخدمي والاتصالي للعلاقات العامة -->
+    <section id="pr-role" class="py-20 sm:py-24 bg-slateSurface border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal-item">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-navy-900 text-gold-300 text-xs sm:text-sm font-bold">
+            لماذا «أفق»؟
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-navy-900 leading-snug">
+            إبراز الدور الخدمي والاتصالي للعلاقات العامة
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 font-body leading-relaxed">
+            العلاقات العامة ليست مجرد رسائل تعريفية أو نشاط موسمي؛ بل هي جسر الثقة الذي يربط الفكرة بالناس، ويمنح المشاريع الناشئة صوتاً واضحاً، وحضوراً إعلامياً مسؤولاً يخدم المجتمع ويدعم نموه.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- البطاقة 1 -->
+          <article class="reveal-item bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-editorial hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-13 h-13 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-3">صناعة الجسور الاتصالية</h3>
+            <p class="text-slate-600 font-body leading-relaxed text-sm sm:text-base">
+              نترجم جوهر المشروع أو الفكرة إلى خطاب إعلامي مفهوم ومؤثر يخاطب الجمهور المستهدف بوضوح، ويعزز قنوات التواصل المباشر بين صاحب الفكرة ومجتمعه.
+            </p>
+          </article>
+
+          <!-- البطاقة 2 -->
+          <article class="reveal-item bg-navy-900 text-white rounded-3xl p-7 sm:p-8 border border-navy-700 shadow-editorial hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-13 h-13 rounded-2xl bg-gold-400 text-navy-950 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-3">رسالة خدمية وتمكينية</h3>
+            <p class="text-slate-300 font-body leading-relaxed text-sm sm:text-base">
+              نؤمن بأن المعرفة والمهارة الاتصالية قيمة تُقدَّم لخدمة أصحاب الأفكار والمشاريع الواعدة، لمساعدتهم على الظهور بثقة دون أن تقف محدودية الموارد عائقاً أمام بداياتهم.
+            </p>
+          </article>
+
+          <!-- البطاقة 3 -->
+          <article class="reveal-item bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-editorial hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-13 h-13 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-3">بناء الثقة والسمعة الإيجابية</h3>
+            <p class="text-slate-600 font-body leading-relaxed text-sm sm:text-base">
+              نحرص على أن تعكس كل مادة إعلامية وتصميم بصري مصداقية المشروع وقيمه، لتأسيس سمعة راسخة تترك انطباعاً مهنياً متسقاً لدى الجمهور والشركاء.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الهوية الإعلامية والتصاميم المتكاملة -->
+    <section id="identity-showcase" class="py-20 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-item">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-gold-100 text-navy-900 border border-gold-300 text-xs sm:text-sm font-bold">
+              مخرجات الحملة
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-navy-900">
+              الهوية الإعلامية والتصاميم المتكاملة
+            </h2>
+            <p class="text-base text-slate-600 font-body leading-relaxed">
+              نقدّم لأصحاب المشاريع والأفكار حزم دعم إعلامي وتصميمي متناسقة، تجمع بين وضوح الرسالة الاتصالية وجماليات التصميم، مع إمكانية اختيار المسار الأنسب لطلبك في النموذج أدناه.
+            </p>
+          </div>
+          <div class="text-sm font-semibold text-navy-800 bg-slateSurface px-4 py-2.5 rounded-2xl border border-slate-200 self-start lg:self-auto">
+            اختر المسار المناسب أو ادمج بين العناصر حسب احتياج فكرتك
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- المسار 1: هوية بصرية وتعريفية -->
+          <div class="reveal-item group rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 flex flex-col justify-between hover:border-gold-400 hover:shadow-editorial transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-navy-900/5 text-navy-900">المسار الأول</span>
+                <span class="text-xs font-bold text-gold-600">مثالي للأفكار الجديدة</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-navy-900 mb-3">حقيبة الهوية التعريفية</h3>
+              <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
+                تأسيس البذرة البصرية والاتصالية للفكرة لتظهر بصورة واضحة ومميزة منذ خطوتها الأولى.
+              </p>
+
+              <ul class="space-y-3 text-sm text-navy-900 font-body mb-8">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-500 font-black mt-0.5">✓</span>
+                  <span>تحديد لوحة الألوان والخطوط والروح البصرية للمشروع</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-500 font-black mt-0.5">✓</span>
+                  <span>صياغة رسالة تعريفية مختصرة وجذابة (Elevator Pitch)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-500 font-black mt-0.5">✓</span>
+                  <span>تصميم بطاقة تعريفية أو بوستر إطلاق للفكرة</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-select-package="حقيبة الهوية التعريفية"
+              class="select-pkg-btn w-full py-3.5 px-5 rounded-xl border-2 border-navy-900 text-navy-900 font-bold text-sm hover:bg-navy-900 hover:text-white transition-all duration-200"
+            >
+              اختيار هذا المسار في الطلب
+            </button>
+          </div>
+
+          <!-- المسار 2: الهوية الإعلامية المتكاملة (مميز) -->
+          <div class="reveal-item relative rounded-3xl bg-navy-900 text-white p-7 sm:p-8 flex flex-col justify-between border-2 border-gold-400 shadow-2xl">
+            <div class="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-black shadow">
+              الأكثر تكاملاً
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-5 pt-1">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white/10 text-gold-300">المسار الثاني</span>
+                <span class="text-xs font-bold text-gold-300">إعلام + تصميم</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-white mb-3">الهوية الإعلامية المتكاملة</h3>
+              <p class="text-sm text-slate-300 font-body leading-relaxed mb-6">
+                منظومة متكاملة توحّد الرسالة الاتصالية مع التصاميم الجاهزة للنشر والتعريف بالمشروع باحتراف.
+              </p>
+
+              <ul class="space-y-3 text-sm text-slate-100 font-body mb-8">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-black mt-0.5">✓</span>
+                  <span>دليل هوية بصرية وإعلامية مبسّط ومتناسق</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-black mt-0.5">✓</span>
+                  <span>مجموعة قوالب تصاميم لمنصات التواصل الاجتماعي</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-black mt-0.5">✓</span>
+                  <span>كتابة نصوص تعريفية ومحتوى إعلامي أولي</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-400 font-black mt-0.5">✓</span>
+                  <span>مواءمة النبرة الاتصالية مع طبيعة الجمهور المستهدف</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-select-package="الهوية الإعلامية المتكاملة"
+              class="select-pkg-btn w-full py-3.5 px-5 rounded-xl bg-gold-400 text-navy-950 font-extrabold text-sm hover:bg-gold-300 shadow-goldGlow transition-all duration-200"
+            >
+              اختيار هذا المسار في الطلب
+            </button>
+          </div>
+
+          <!-- المسار 3: حملة إطلاق وتعريف -->
+          <div class="reveal-item group rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 flex flex-col justify-between hover:border-gold-400 hover:shadow-editorial transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-navy-900/5 text-navy-900">المسار الثالث</span>
+                <span class="text-xs font-bold text-gold-600">للمشاريع الجاهزة للظهور</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-navy-900 mb-3">مواد الحملة والتعريف</h3>
+              <p class="text-sm text-slate-600 font-body leading-relaxed mb-6">
+                تجهيز المواد الإعلامية والتصاميم الترويجية لدعم إطلاق مشروع أو مبادرة أو عرض فكرة.
+              </p>
+
+              <ul class="space-y-3 text-sm text-navy-900 font-body mb-8">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-500 font-black mt-0.5">✓</span>
+                  <span>تصاميم إعلانية وتعريفية متوافقة مع الهوية</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-500 font-black mt-0.5">✓</span>
+                  <span>ملف تعريفي منظم لعرض الفكرة على الداعمين أو العملاء</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold-500 font-black mt-0.5">✓</span>
+                  <span>توجيه اتصالي حول كيفية تقديم المشروع بوضوح</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-select-package="مواد الحملة والتعريف"
+              class="select-pkg-btn w-full py-3.5 px-5 rounded-xl border-2 border-navy-900 text-navy-900 font-bold text-sm hover:bg-navy-900 hover:text-white transition-all duration-200"
+            >
+              اختيار هذا المسار في الطلب
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم خطوات العمل وأثر المبادرة -->
+    <section id="impact-pillars" class="py-16 sm:py-20 bg-navy-950 text-white border-y border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-4 reveal-item">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">رحلة الدعم الإعلامي</span>
+            <h2 class="text-3xl sm:text-4xl font-black leading-tight">
+              من فكرة واعدة إلى <span class="text-gold-400">هوية حاضرة</span> في الأذهان
+            </h2>
+            <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+              نعمل بمنهجية علاقات عامة واضحة تبدأ بالاستماع لصاحب الفكرة، وفهم رسالته، ثم صياغة هوية وتصاميم تخدم أهدافه الاتصالية.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="reveal-item rounded-2xl bg-navy-900 border border-white/10 p-5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gold-400 text-navy-950 font-black text-sm mb-4">١</span>
+              <h3 class="font-bold text-base text-white mb-1.5">الاستماع والفهم</h3>
+              <p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">
+                نستمع لفكرتك، جمهورك، وما يميّز مشروعك عن غيره.
+              </p>
+            </div>
+
+            <div class="reveal-item rounded-2xl bg-navy-900 border border-white/10 p-5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gold-400 text-navy-950 font-black text-sm mb-4">٢</span>
+              <h3 class="font-bold text-base text-white mb-1.5">الصياغة والتصميم</h3>
+              <p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">
+                نبني الهوية الإعلامية والتصاميم بروح متناسقة ومقنعة.
+              </p>
+            </div>
+
+            <div class="reveal-item rounded-2xl bg-navy-900 border border-white/10 p-5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gold-400 text-navy-950 font-black text-sm mb-4">٣</span>
+              <h3 class="font-bold text-base text-white mb-1.5">التسليم والانطلاق</h3>
+              <p class="text-xs sm:text-sm text-slate-300 font-body leading-relaxed">
+                نسلّمك أدواتك الإعلامية لتنطلق بها بثقة أمام جمهورك.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم نموذج تقديم الفكرة أو طلب حقيبة الهوية الإعلامية -->
+    <section id="pitch-form" class="py-20 sm:py-24 bg-slateSurface">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-10 reveal-item">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-navy-900 text-gold-300 text-xs sm:text-sm font-bold">
+            شاركنا فكرتك
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-navy-900">
+            قدّم مشروعك أو اطلب حقيبة الهوية الإعلامية
+          </h2>
+          <p class="text-base text-slate-600 font-body max-w-2xl mx-auto leading-relaxed">
+            سواء كنت تمتلك فكرة في بدايتها أو مشروعاً يبحث عن هوية إعلامية وتصاميم متكاملة، املأ البيانات التالية لتسجيل طلبك ضمن مبادرة «أفق».
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-10 reveal-item">
+          <!-- رسالة تأكيد فورية تظهر بعد إرسال النموذج -->
+          <div id="confirmation-box" class="hidden rounded-2xl bg-navy-900 text-white p-7 sm:p-9 border border-gold-400/50 space-y-5">
+            <div class="flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row border-b border-white/10 pb-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gold-400 text-navy-950 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-gold-300">تم استلام طلبك بنجاح</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white">أهلاً بك في مبادرة «أفق»</h3>
+                </div>
+              </div>
+              <span id="request-ref-code" class="text-xs font-mono px-3 py-1.5 rounded-xl bg-white/10 text-gold-200 border border-gold-400/30">
+                UFUQ-2026
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-200 font-body leading-relaxed">
+              شكراً لتواصلك معنا، <span id="confirm-name" class="text-gold-300 font-bold"></span>. سجلنا اهتمامك بمشروع <span id="confirm-project" class="text-white font-bold"></span> ضمن مسار <span id="confirm-package" class="text-gold-300 font-bold"></span>، وسيقوم فريق العلاقات العامة في المبادرة بمراجعة التفاصيل والتواصل معك عبر <span id="confirm-contact" class="underline decoration-gold-400"></span>.
+            </p>
+
+            <div class="bg-white/5 rounded-2xl p-4 border border-white/10 text-xs sm:text-sm text-slate-300 font-body">
+              <strong class="text-gold-300">ملخص الفكرة المسجلة:</strong>
+              <p id="confirm-summary" class="mt-1 text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                id="reset-form-btn"
+                type="button"
+                class="px-6 py-3 rounded-xl bg-gold-400 text-navy-950 font-extrabold text-sm hover:bg-gold-300 transition"
+              >
+                إرسال طلب آخر
+              </button>
+              <a
+                href="#identity-showcase"
+                class="px-5 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/15 transition"
+              >
+                العودة لاستعراض المسارات
+              </a>
+            </div>
+          </div>
+
+          <!-- النموذج التفاعلي -->
+          <form id="ufuq-form" class="space-y-6" novalidate>
+            <!-- تنبيه الأخطاء إن وُجدت -->
+            <div id="form-error-alert" class="hidden rounded-2xl bg-red-50 border border-red-200 text-red-800 px-4 py-3.5 text-sm font-semibold">
+              يرجى تعبئة الحقول المطلوبة بشكل صحيح قبل إرسال الطلب.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- الاسم الكامل -->
+              <div>
+                <label for="owner-name" class="block text-sm font-bold text-navy-900 mb-2">
+                  الاسم الكامل <span class="text-gold-600">*</span>
+                </label>
+                <input
+                  id="owner-name"
+                  name="ownerName"
+                  type="text"
+                  required
+                  placeholder="مثال: سارة المنصور"
+                  class="w-full px-4 py-3.5 rounded-xl bg-slateSurface border border-slate-300 text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-navy-900 focus:ring-2 focus:ring-gold-400/40 outline-none transition"
+                />
+              </div>
+
+              <!-- وسيلة التواصل -->
+              <div>
+                <label for="owner-contact" class="block text-sm font-bold text-navy-900 mb-2">
+                  البريد الإلكتروني أو رقم التواصل <span class="text-gold-600">*</span>
+                </label>
+                <input
+                  id="owner-contact"
+                  name="ownerContact"
+                  type="text"
+                  required
+                  placeholder="name@example.com أو 05xxxxxxxx"
+                  class="w-full px-4 py-3.5 rounded-xl bg-slateSurface border border-slate-300 text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-navy-900 focus:ring-2 focus:ring-gold-400/40 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- اسم المشروع أو الفكرة -->
+              <div>
+                <label for="project-title" class="block text-sm font-bold text-navy-900 mb-2">
+                  اسم المشروع أو الفكرة <span class="text-gold-600">*</span>
+                </label>
+                <input
+                  id="project-title"
+                  name="projectTitle"
+                  type="text"
+                  required
+                  placeholder="مثال: منصة أثر للحرف اليدوية"
+                  class="w-full px-4 py-3.5 rounded-xl bg-slateSurface border border-slate-300 text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-navy-900 focus:ring-2 focus:ring-gold-400/40 outline-none transition"
+                />
+              </div>
+
+              <!-- المسار المطلوب -->
+              <div>
+                <label for="selected-package" class="block text-sm font-bold text-navy-900 mb-2">
+                  المسار أو الحقيبة المطلوبة
+                </label>
+                <select
+                  id="selected-package"
+                  name="selectedPackage"
+                  class="w-full px-4 py-3.5 rounded-xl bg-slateSurface border border-slate-300 text-navy-900 focus:bg-white focus:border-navy-900 focus:ring-2 focus:ring-gold-400/40 outline-none transition"
+                >
+                  <option value="الهوية الإعلامية المتكاملة">الهوية الإعلامية المتكاملة</option>
+                  <option value="حقيبة الهوية التعريفية">حقيبة الهوية التعريفية</option>
+                  <option value="مواد الحملة والتعريف">مواد الحملة والتعريف</option>
+                  <option value="استشارة اتصالية وتصميمية مخصصة">استشارة اتصالية وتصميمية مخصصة</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- مرحلة المشروع -->
+            <div>
+              <span class="block text-sm font-bold text-navy-900 mb-2.5">مرحلة المشروع الحالية</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="cursor-pointer flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-slateSurface hover:border-navy-900 transition">
+                  <input type="radio" name="projectStage" value="فكرة قيد التبلور" checked class="accent-navy-900 w-4 h-4" />
+                  <span class="text-sm font-semibold text-navy-900">فكرة قيد التبلور</span>
+                </label>
+                <label class="cursor-pointer flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-slateSurface hover:border-navy-900 transition">
+                  <input type="radio" name="projectStage" value="مشروع ناشئ جديد" class="accent-navy-900 w-4 h-4" />
+                  <span class="text-sm font-semibold text-navy-900">مشروع ناشئ جديد</span>
+                </label>
+                <label class="cursor-pointer flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-slateSurface hover:border-navy-900 transition">
+                  <input type="radio" name="projectStage" value="مشروع قائم يطوّر هويته" class="accent-navy-900 w-4 h-4" />
+                  <span class="text-sm font-semibold text-navy-900">مشروع قائم يطوّر هويته</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- وصف الفكرة والاحتياج الإعلامي -->
+            <div>
+              <label for="idea-description" class="block text-sm font-bold text-navy-900 mb-2">
+                نبذة عن الفكرة وما الذي تطمح إليه إعلامياً وتصميمياً <span class="text-gold-600">*</span>
+              </label>
+              <textarea
+                id="idea-description"
+                name="ideaDescription"
+                rows="4"
+                required
+                placeholder="حدثنا عن فكرة مشروعك، جمهورك المستهدف، والرسالة التي تود إيصالها عبر الهوية والتصاميم..."
+                class="w-full px-4 py-3.5 rounded-xl bg-slateSurface border border-slate-300 text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-navy-900 focus:ring-2 focus:ring-gold-400/40 outline-none transition resize-y"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-slate-500 font-body">
+                تُستخدم البيانات المقدمة لتقييم الاحتياج الاتصالي والتصميمي ضمن مبادرة «أفق».
+              </p>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-navy-900 text-white font-extrabold text-base hover:bg-navy-800 border border-gold-400/40 shadow-editorial transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <span>إرسال طلب الهوية والفكرة</span>
+                <span class="text-gold-400">✦</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل التحريري (Editorial Footer) -->
+  <footer class="bg-navy-900 text-slate-300 pt-14 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- نبذة عن أفق -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-800 border border-gold-400/40 flex items-center justify-center text-gold-400 font-black">
+              أفق
+            </div>
+            <div>
+              <span class="text-xl font-extrabold text-white block leading-none">أفق</span>
+              <span class="text-xs text-gold-300 font-body">مبادرة وحملة إعلامية للعلاقات العامة</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 font-body leading-relaxed max-w-lg">
+            نسعى من خلال «أفق» إلى تمكين أصحاب المشاريع والأفكار بتصاميم وهوية إعلامية متكاملة، وتجسيد الدور الخدمي والاتصالي لتخصص العلاقات العامة في خدمة المجتمع وصناعة الأثر.
+          </p>
+        </div>
+
+        <!-- روابط سريعة -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-sm font-extrabold text-white">أقسام المبادرة</h4>
+          <ul class="space-y-2.5 text-sm font-body">
+            <li><a href="#hero" class="hover:text-gold-300 transition">الرئيسية</a></li>
+            <li><a href="#pr-role" class="hover:text-gold-300 transition">الدور الخدمي والاتصالي</a></li>
+            <li><a href="#identity-showcase" class="hover:text-gold-300 transition">الهوية والتصاميم</a></li>
+            <li><a href="#pitch-form" class="hover:text-gold-300 transition">تقديم فكرة أو طلب هوية</a></li>
+          </ul>
+        </div>
+
+        <!-- رسالة العلاقات العامة -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-sm font-extrabold text-white">جوهر رسالتنا</h4>
+          <p class="text-sm text-slate-300 font-body leading-relaxed">
+            «حين تلتقي الكلمة الصادقة بالتصميم المتقن، تولد هوية تفتح للأفكار أفقاً أرحب.»
+          </p>
+          <a href="#pitch-form" class="inline-block text-xs font-bold text-gold-300 hover:text-gold-200 underline underline-offset-4">
+            ابدأ رحلة مشروعك معنا ←
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-body">
+        <p>© <span id="current-year">2026</span> مبادرة «أفق» — حملة إعلامية لطالبات العلاقات العامة.</p>
+        <p class="text-gold-300/90 font-semibold">علاقات عامة • هوية إعلامية • خدمة مجتمعية</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- السكريبت التفاعلي لإدارة القائمة، التمرير، اختيار المسارات، وتأكيد النموذج -->
+  <script>
+    (function () {
+      'use strict';
+
+      // تحديث السنة الحالية في التذييل بأمان
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // شريط تقدم التمرير العلوي
+      const progressBar = document.getElementById('scroll-progress');
+      function updateScrollProgress() {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+        progressBar.style.transform = `scaleX(${progress})`;
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // قائمة الجوال المنسدلة
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceState) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const nextOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+        mobileMenu.classList.toggle('hidden', !nextOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+        if (iconOpen) iconOpen.classList.toggle('hidden', nextOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !nextOpen);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+      });
+
+      // ظهور العناصر بنعومة عند التمرير (IntersectionObserver)
+      const revealElements = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window && revealElements.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // ربط أزرار اختيار المسار في قسم الهوية والتصاميم بالقائمة المنسدلة في النموذج
+      const packageSelect = document.getElementById('selected-package');
+      const pitchFormSection = document.getElementById('pitch-form');
+      const formEl = document.getElementById('ufuq-form');
+      const confirmationBox = document.getElementById('confirmation-box');
+      const errorAlert = document.getElementById('form-error-alert');
+
+      document.querySelectorAll('.select-pkg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pkgValue = btn.getAttribute('data-select-package');
+          if (packageSelect && pkgValue) {
+            packageSelect.value = pkgValue;
+          }
+
+          // إعادة إظهار النموذج إذا كان مخفياً خلف رسالة التأكيد
+          if (formEl && confirmationBox) {
+            confirmationBox.classList.add('hidden');
+            formEl.classList.remove('hidden');
+          }
+
+          if (pitchFormSection) {
+            pitchFormSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          const nameInput = document.getElementById('owner-name');
+          if (nameInput) {
+            setTimeout(() => nameInput.focus(), 450);
+          }
+        });
+      });
+
+      // معالجة إرسال النموذج وعرض حالة التأكيد الفورية
+      if (formEl) {
+        formEl.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          try {
+            const nameInput = document.getElementById('owner-name');
+            const contactInput = document.getElementById('owner-contact');
+            const projectInput = document.getElementById('project-title');
+            const descInput = document.getElementById('idea-description');
+
+            const ownerName = nameInput ? nameInput.value.trim() : '';
+            const ownerContact = contactInput ? contactInput.value.trim() : '';
+            const projectTitle = projectInput ? projectInput.value.trim() : '';
+            const selectedPackage = packageSelect ? packageSelect.value : 'الهوية الإعلامية المتكاملة';
+            const ideaDescription = descInput ? descInput.value.trim() : '';
+
+            if (!ownerName || !ownerContact || !projectTitle || !ideaDescription) {
+              if (errorAlert) {
+                errorAlert.textContent = 'يرجى تعبئة الاسم الكامل، وسيلة التواصل، اسم المشروع، ونبذة عن الفكرة.';
+                errorAlert.classList.remove('hidden');
+              }
+              return;
+            }
+
+            if (errorAlert) {
+              errorAlert.classList.add('hidden');
+            }
+
+            // تعبئة بيانات التأكيد الفوري
+            const refCode = 'UFUQ-' + String(Math.floor(1000 + Math.random() * 9000));
+            const refEl = document.getElementById('request-ref-code');
+            const confirmNameEl = document.getElementById('confirm-name');
+            const confirmProjectEl = document.getElementById('confirm-project');
+            const confirmPackageEl = document.getElementById('confirm-package');
+            const confirmContactEl = document.getElementById('confirm-contact');
+            const confirmSummaryEl = document.getElementById('confirm-summary');
+
+            if (refEl) refEl.textContent = refCode;
+            if (confirmNameEl) confirmNameEl.textContent = ownerName;
+            if (confirmProjectEl) confirmProjectEl.textContent = `«${projectTitle}»`;
+            if (confirmPackageEl) confirmPackageEl.textContent = `«${selectedPackage}»`;
+            if (confirmContactEl) confirmContactEl.textContent = ownerContact;
+            if (confirmSummaryEl) confirmSummaryEl.textContent = ideaDescription;
+
+            formEl.classList.add('hidden');
+            if (confirmationBox) {
+              confirmationBox.classList.remove('hidden');
+              confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          } catch (err) {
+            if (errorAlert) {
+              errorAlert.textContent = 'حدث خطأ غير متوقع أثناء معالجة الطلب، يرجى المحاولة مرة أخرى.';
+              errorAlert.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      // زر إرسال طلب جديد من داخل بطاقة التأكيد
+      const resetFormBtn = document.getElementById('reset-form-btn');
+      if (resetFormBtn && formEl && confirmationBox) {
+        resetFormBtn.addEventListener('click', () => {
+          formEl.reset();
+          if (errorAlert) errorAlert.classList.add('hidden');
+          confirmationBox.classList.add('hidden');
+          formEl.classList.remove('hidden');
+          const nameInput = document.getElementById('owner-name');
+          if (nameInput) nameInput.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
