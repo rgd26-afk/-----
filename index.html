@@ -617,4 +617,99 @@ const ofuqProjects = [
     summary: "استعراض أنشطة ومبادرات نادي التكوين وأهدافه.",
     details: "توثيق مشاركة ومخرجات نادي التكوين."
   }
-];
+];  function renderProjects(filter = 'all') {
+    const container =
+      document.getElementById('projectsGrid') ||
+      document.querySelector('.projects-grid') ||
+      document.querySelector('[data-projects-container]') ||
+      document.querySelector('#projectsSection .grid') ||
+      document.querySelector('main .grid');
+
+    if (!container) return;
+
+    const list =
+      filter === 'all'
+        ? ofuqProjects
+        : ofuqProjects.filter((p) => p.category === filter);
+
+    container.innerHTML = list
+      .map((project) => {
+        const coverImg = (project.images && project.images[0]) || project.image || '';
+        return `
+          <article class="project-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col justify-between" data-project-id="${project.id}">
+            <div>
+              <div class="aspect-[4/3] w-full bg-slate-100 overflow-hidden">
+                <img
+                  src="${coverImg}"
+                  alt="${project.title}"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden w-full h-full items-center justify-center text-xs text-slate-500 p-4 text-center">
+                  تعذر تحميل الصورة (${coverImg})
+                </div>
+              </div>
+              <div class="p-5">
+                <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full mb-2">${project.category}</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-2">${project.title}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">${project.summary || ''}</p>
+                ${project.student ? `<p class="text-xs font-semibold text-slate-500">الطالبة: ${project.student}</p>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        b.classList.remove('bg-ofuqNavy', 'text-white', 'font-extrabold');
+      });
+      btn.classList.add('bg-ofuqNavy', 'text-white', 'font-extrabold');
+      renderProjects(btn.dataset.filter || 'all');
+    });
+  });
+
+  function handleMagazineOpen() {
+    const linkEl = document.getElementById('magazineFileLink');
+    if (linkEl) {
+      linkEl.href = MAGAZINE_FILE_URL;
+      linkEl.setAttribute('target', '_blank');
+      linkEl.setAttribute('rel', 'noopener noreferrer');
+    }
+  }
+
+  function openMagazineModal() {
+    handleMagazineOpen();
+    const modal = document.getElementById('magazineModal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeMagazineModal() {
+    const modal = document.getElementById('magazineModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function selectTrack(trackName) {
+    const select = document.getElementById('trackSelect');
+    if (select) select.value = trackName;
+  }
+
+  const requestForm = document.getElementById('ofuqRequestForm');
+  if (requestForm) {
+    requestForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const successMsg = document.getElementById('formSuccessMessage');
+      if (successMsg) successMsg.classList.remove('hidden');
+      this.reset();
+    });
+  }
+
+  handleMagazineOpen();
+  renderProjects('all');
+</script>
+</body>
+</html>
