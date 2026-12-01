@@ -1,715 +1,619 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مبادرة أفق | نمنح الأفكار الطموحة أفقاً إعلامياً</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            ofuqNavy: '#0B1D3A',
-            ofuqNavyLight: '#132C54',
-            ofuqGold: '#C8A24A',
-            ofuqGoldLight: '#E3C376',
-            ofuqCream: '#F9F7F2'
-          },
           fontFamily: {
             cairo: ['Cairo', 'sans-serif'],
-            tajawal: ['Tajawal', 'sans-serif']
-          }
-        }
-      }
-    }
+          },
+          colors: {
+            ofuqNavy: '#0f172a',
+            ofuqGold: '#d97706',
+          },
+        },
+      },
+    };
   </script>
   <style>
     body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background-color: #F9F7F2;
-      color: #0B1D3A;
-    }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #C8A24A 0%, #E8C97B 55%, #B38B32 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .card-hover {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 35px -12px rgba(11, 29, 58, 0.16);
-      border-color: rgba(200, 162, 74, 0.65);
+      font-family: 'Cairo', sans-serif;
     }
   </style>
 </head>
-<body class="bg-ofuqCream text-ofuqNavy antialiased selection:bg-ofuqGold/25 selection:text-ofuqNavy">
+<body class="bg-slate-50 text-slate-900 antialiased">
 
-  <header class="sticky top-0 z-40 bg-ofuqNavy/95 backdrop-blur border-b border-ofuqGold/25 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-ofuqGold/15 border border-ofuqGold/50 flex items-center justify-center font-extrabold text-ofuqGoldLight text-lg">
-          أفق
-        </div>
-        <div>
-          <span class="font-extrabold text-base sm:text-lg tracking-tight block leading-none">مبادرة أفق</span>
-          <span class="text-[11px] text-ofuqGoldLight/85">هوية • اتصال • أثر</span>
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 bg-ofuqNavy text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-sm">أفق</span>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base">مبادرة أفق</div>
+          <div class="text-[11px] text-slate-300">هوية • اتصال • أثر</div>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-white/85">
-        <a href="#about" class="hover:text-ofuqGoldLight transition">رؤيتنا ورسالتنا</a>
-        <a href="#services" class="hover:text-ofuqGoldLight transition">المسارات</a>
-        <a href="#magazine-section" class="hover:text-ofuqGoldLight transition">مجلة وكتيب أفق</a>
-        <a href="#works" class="hover:text-ofuqGoldLight transition">أعمالنا</a>
-        <a href="#team" class="hover:text-ofuqGoldLight transition">فريق أفق</a>
-        <a href="#pitch-form" class="px-4 py-2 rounded-lg bg-ofuqGold text-ofuqNavy font-bold hover:bg-ofuqGoldLight transition">قدمي فكرتك</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-200">
+        <a href="#about" class="hover:text-amber-400 transition">رؤيتنا ورسالتنا</a>
+        <a href="#tracks" class="hover:text-amber-400 transition">المسارات</a>
+        <a href="#magazine" class="hover:text-amber-400 transition">مجلة وكتيب أفق</a>
+        <a href="#projects" class="hover:text-amber-400 transition">أعمالنا</a>
+        <a href="#team" class="hover:text-amber-400 transition">فريق أفق</a>
       </nav>
 
-      <a href="#pitch-form" class="md:hidden px-3 py-1.5 rounded-lg bg-ofuqGold text-ofuqNavy font-bold text-xs">
+      <a href="#request" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition shrink-0">
         قدمي فكرتك
       </a>
     </div>
   </header>
 
-  <section id="hero" class="relative overflow-hidden bg-ofuqNavy text-white py-16 sm:py-24">
-    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C8A24A 1px, transparent 1px); background-size: 26px 26px;"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-3xl mx-auto text-center space-y-6">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-ofuqGold/40 text-ofuqGoldLight text-xs sm:text-sm font-semibold">
-          <span>مبادرة وحملة إعلامية بأيدي طالبات العلاقات العامة</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
-          نمنح الأفكار الطموحة <span class="gold-gradient-text">أفقاً إعلامياً</span> يليق بحضورها وأثرها
+  <main id="top">
+    <!-- المقدمة -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
+        <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full mb-3">
+          مبادرة أفق • من الفكرة إلى الأثر
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">
+          نمنح الأفكار الطموحة أفقاً إعلامياً وهوية واضحة
         </h1>
-        <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
-          نستهدف طالبات الجامعة وصاحبات المشاريع والأفكار والمبادرات الطلابية عبر تقديم الدعم الإعلامي والتصميمي الذي يساعدهن على إبراز مشاريعهن بصورة احترافية وبناء هوية تعكس أهداف كل مشروع.
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">
+          نؤمن بأن لكل فكرة طموحة أفقاً أرحب حين تُصاغ رسالتها بوضوح وتُبرز هويتها بإتقان عبر المشاريع الإعلامية، الهويات، التغطيات، والمبادرات الطلابية.
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
-          <a href="#magazine-section" class="px-6 py-3 rounded-xl bg-ofuqGold text-ofuqNavy font-extrabold text-sm sm:text-base hover:bg-ofuqGoldLight transition shadow-lg shadow-ofuqGold/20">
-            تصفحي مجلة وكتيب أفق
-          </a>
-          <a href="#works" class="px-6 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-bold text-sm sm:text-base hover:bg-white/15 transition">
-            استكشفي أعمالنا
-          </a>
+      </div>
+    </section>
+
+    <!-- المسارات -->
+    <section id="tracks" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+          <h2 class="font-extrabold text-base text-slate-900 mb-1">صناعة الهوية والرسالة</h2>
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">بناء الهوية الإعلامية والرسائل التوعوية للمبادرات والمشاريع.</p>
+          <a href="#request" onclick="selectTrack('صناعة الهوية والرسالة')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+          <h2 class="font-extrabold text-base text-slate-900 mb-1">تنظيم الفعاليات</h2>
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">تخطيط وتنسيق الفعاليات والمبادرات الميدانية والطلابية.</p>
+          <a href="#request" onclick="selectTrack('تنظيم الفعاليات')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+          <h2 class="font-extrabold text-base text-slate-900 mb-1">التصوير والإخراج والفلوقات</h2>
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">توثيق المبادرات والمشاريع بصرياً وإخراج محتوى إبداعي.</p>
+          <a href="#request" onclick="selectTrack('التصوير والإخراج والفلوقات')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+          <h2 class="font-extrabold text-base text-slate-900 mb-1">الاتصال والمجلة</h2>
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">إعداد المحتوى التحريري والتقارير والمجلات التعريفية.</p>
+          <a href="#request" onclick="selectTrack('الاتصال والمجلة')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
         </div>
       </div>
+    </section>
+
+    <!-- قسم مجلة وكتيب أفق -->
+    <section id="magazine" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-bold bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full">
+            مجلة وكتيب أفق • من الفكرة إلى الأثر
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black">تصفحي ملف مجلة وكتيب مبادرة «أفق»</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            عند الضغط على فتح المجلة سيتم فتح ملف الكتيب والمجلة الخاص بنا مباشرةً (<code class="text-amber-300">./ofuq-magazine.pdf</code>).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            id="magazineFileLink"
+            href="./ofuq-magazine.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="magazine-open-btn inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl transition"
+          >
+            <span>فتح ملف المجلة</span>
+            <span>↗</span>
+          </a>
+          <button
+            type="button"
+            onclick="openMagazineModal()"
+            class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm px-5 py-3 rounded-xl border border-slate-700 transition"
+          >
+            ملخص المحتوى
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم أعمالنا -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-amber-700 block mb-1">أفق على أرض الواقع</span>
+          <h2 id="projectsHeading" class="text-2xl sm:text-3xl font-black text-slate-900">أعمالنا (10 مشاريع)</h2>
+          <p class="text-sm text-slate-600 mt-1">نماذج ومخرجات تطبيقية نفذتها طالبات الفريق، مع صور كل مشروع وتفاصيله.</p>
+        </div>
+
+        <div id="filterButtons" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn bg-ofuqNavy text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+            الكل (10)
+          </button>
+          <button type="button" data-filter="هوية ومشاريع" class="filter-btn bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-slate-200 transition">
+            هوية ومشاريع
+          </button>
+          <button type="button" data-filter="إدارة واتصال" class="filter-btn bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-slate-200 transition">
+            إدارة واتصال
+          </button>
+          <button type="button" data-filter="تراث وتاريخ" class="filter-btn bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-slate-200 transition">
+            تراث وتاريخ
+          </button>
+          <button type="button" data-filter="توعية واقتصاد" class="filter-btn bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-slate-200 transition">
+            توعية واقتصاد
+          </button>
+        </div>
+      </div>
+
+      <!-- حاوية بطاقات المشاريع -->
+      <div id="projectsGrid" data-projects-container class="projects-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- قسم فريق أفق -->
+    <section id="team" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-100 shadow-sm text-center">
+        <span class="text-xs font-bold text-amber-700 block mb-1">نحن فريق أفق</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">فريق أفق</h2>
+        <p class="text-sm text-slate-600 mb-8">نؤمن بأن لكل فكرة طموحة أفقاً أرحب حين تُصاغ رسالتها بوضوح وتُبرز هويتها بإتقان.</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-ofuqNavy text-white font-extrabold flex items-center justify-center mx-auto mb-2 text-sm">رغد</div>
+            <div class="font-bold text-slate-900 text-sm">رغد جاسم</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-ofuqNavy text-white font-extrabold flex items-center justify-center mx-auto mb-2 text-sm">حنين</div>
+            <div class="font-bold text-slate-900 text-sm">حنين المحمد</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-ofuqNavy text-white font-extrabold flex items-center justify-center mx-auto mb-2 text-sm">سارة</div>
+            <div class="font-bold text-slate-900 text-sm">سارة البقمي</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-ofuqNavy text-white font-extrabold flex items-center justify-center mx-auto mb-2 text-sm">مرام</div>
+            <div class="font-bold text-slate-900 text-sm">مرام فهد</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 col-span-2 sm:col-span-1">
+            <div class="w-12 h-12 rounded-full bg-ofuqNavy text-white font-extrabold flex items-center justify-center mx-auto mb-2 text-sm">ريناد</div>
+            <div class="font-bold text-slate-900 text-sm">ريناد الحربي</div>
+          </div>
+        </div>
+
+        <div class="inline-block bg-ofuqNavy text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full">
+          نحن فريق أفق: رغد جاسم • حنين المحمد • سارة البقمي • مرام فهد • ريناد الحربي
+        </div>
+      </div>
+    </section>
+
+    <!-- نموذج تقديم الفكرة -->
+    <section id="request" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-4">قدمي فكرتك الآن</h2>
+        <form id="ofuqRequestForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="الاسم الكامل" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+            <input type="email" required placeholder="البريد الإلكتروني" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+          </div>
+          <select id="trackSelect" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-amber-500">
+            <option value="">اختاري المسار المناسب</option>
+            <option value="صناعة الهوية والرسالة">صناعة الهوية والرسالة</option>
+            <option value="تنظيم الفعاليات">تنظيم الفعاليات</option>
+            <option value="التصوير والإخراج والفلوقات">التصوير والإخراج والفلوقات</option>
+            <option value="الاتصال والمجلة">الاتصال والمجلة</option>
+          </select>
+          <textarea rows="3" required placeholder="اكتبي نبذة عن فكرتك أو مشروعك..." class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500"></textarea>
+          <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
+            إرسال الطلب
+          </button>
+          <p id="formSuccessMessage" class="hidden text-sm font-bold text-emerald-700 bg-emerald-50 px-4 py-3 rounded-xl">
+            تم استلام طلبك بنجاح، سيتواصل معكِ فريق أفق قريباً.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تفاصيل المشروع وصوره الثلاث -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div>
+          <span id="modalProjectCategory" class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full"></span>
+          <h3 id="modalProjectTitle" class="text-lg sm:text-xl font-black text-slate-900 mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="relative aspect-[16/10] w-full bg-slate-100 rounded-2xl overflow-hidden">
+          <img id="modalProjectImage" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+        <p id="modalProjectSummary" class="text-sm text-slate-700 leading-relaxed"></p>
+        <p id="modalProjectDetails" class="text-xs text-slate-500 leading-relaxed"></p>
+      </div>
     </div>
-  </section>
-  <section id="about" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-      <span class="text-xs font-extrabold tracking-wider uppercase text-ofuqGold">حكاية أفق</span>
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-ofuqNavy">رؤيتنا ورسالتنا وقيمنا</h2>
-      <p class="text-sm sm:text-base text-ofuqNavy/75">
-        لكل فكرة حكاية.. وهذه حكاية أفق: مبادرة إعلامية أُعدّت بأيدي طالبات العلاقات العامة لدعم الأفكار والمشاريع والمبادرات الطلابية.
+  </div>
+
+  <!-- نافذة ملخص المجلة -->
+  <div id="magazineModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900">ملخص مجلة وكتيب مبادرة «أفق»</h3>
+        <button type="button" onclick="closeMagazineModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        توثق المجلة والكتيب رؤية مبادرة أفق، مساراتها الإعلامية، وأبرز المشاريع والمخرجات الطلابية. يمكنكِ فتح ملف PDF الكامل مباشرة عبر الرابط أدناه.
       </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="bg-ofuqNavy text-white rounded-2xl p-7 sm:p-8 border border-ofuqGold/30 shadow-md card-hover">
-        <div class="w-11 h-11 rounded-xl bg-ofuqGold/15 border border-ofuqGold/50 flex items-center justify-center text-ofuqGoldLight font-extrabold mb-4">
-          01
-        </div>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ofuqGoldLight mb-3">رؤيتنا</h3>
-        <p class="text-white/90 leading-relaxed text-sm sm:text-base">
-          أن تكون أفق مساحة إعلامية داعمة للأفكار والمبادرات الطلابية، تسهم في إبرازها وتعزيز حضورها بصورة إبداعية ومهنية.
-        </p>
-      </div>
-
-      <div class="bg-white rounded-2xl p-7 sm:p-8 border border-ofuqNavy/10 shadow-sm card-hover">
-        <div class="w-11 h-11 rounded-xl bg-ofuqNavy/5 border border-ofuqGold/40 flex items-center justify-center text-ofuqNavy font-extrabold mb-4">
-          02
-        </div>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ofuqNavy mb-3">رسالتنا</h3>
-        <p class="text-ofuqNavy/85 leading-relaxed text-sm sm:text-base">
-          توظيف مهارات العلاقات العامة والتصميم الإعلامي لتقديم حلول اتصالية تساعد المشاريع والأفكار الطالبية على بناء هويتها والتواصل مع جمهورها بوضوح.
-        </p>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-ofuqNavy/10 shadow-sm mb-10">
-      <h3 class="text-lg sm:text-xl font-extrabold text-ofuqNavy mb-5 flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-ofuqGold inline-block"></span>
-        <span>قيمنا</span>
-      </h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="p-4 rounded-xl bg-ofuqCream border border-ofuqGold/25">
-          <div class="font-extrabold text-ofuqNavy mb-1">الإبداع</div>
-          <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">تقديم أفكار وحلول تصميمية مبتكرة.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-ofuqCream border border-ofuqGold/25">
-          <div class="font-extrabold text-ofuqNavy mb-1">المصداقية</div>
-          <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">التعبير عن المشاريع بصورة صادقة.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-ofuqCream border border-ofuqGold/25">
-          <div class="font-extrabold text-ofuqNavy mb-1">التعاون</div>
-          <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">العمل مع صاحبات الأفكار لفهم احتياجاتهن.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-ofuqCream border border-ofuqGold/25">
-          <div class="font-extrabold text-ofuqNavy mb-1">التمكين</div>
-          <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">مساعدة المشاريع على الظهور والتعريف بنفسها.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-ofuqCream border border-ofuqGold/25">
-          <div class="font-extrabold text-ofuqNavy mb-1">المسؤولية</div>
-          <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">تقديم محتوى إعلامي مناسب وهادف.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 rounded-2xl bg-white border border-ofuqNavy/10 card-hover">
-        <div class="text-xs font-extrabold text-ofuqGold mb-1">الهدف الأول</div>
-        <h4 class="font-extrabold text-ofuqNavy mb-1.5">إبراز المشاريع والأفكار</h4>
-        <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">مساعدة طالبات الجامعة وصاحبات المشاريع والمبادرات الطلابية على تقديم أعمالهن بصورة احترافية وجذابة.</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-white border border-ofuqNavy/10 card-hover">
-        <div class="text-xs font-extrabold text-ofuqGold mb-1">الهدف الثاني</div>
-        <h4 class="font-extrabold text-ofuqNavy mb-1.5">بناء الهوية الإعلامية</h4>
-        <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">صياغة هويات وتصاميم متناسقة تعبر عن أهداف كل مشروع وتترك أثراً واضحاً لدى الجمهور.</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-white border border-ofuqNavy/10 card-hover">
-        <div class="text-xs font-extrabold text-ofuqGold mb-1">الهدف الثالث</div>
-        <h4 class="font-extrabold text-ofuqNavy mb-1.5">تفعيل الدور الخدمي للعلاقات العامة</h4>
-        <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">إظهار قيمة التخصص في خدمة المجتمع ودعم المبادرات الطموحة منذ خطواتها الأولى.</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-white border border-ofuqNavy/10 card-hover">
-        <div class="text-xs font-extrabold text-ofuqGold mb-1">الهدف الرابع</div>
-        <h4 class="font-extrabold text-ofuqNavy mb-1.5">توفير مساحة للنشر والإلهام</h4>
-        <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed">توثيق التجارب والمخرجات من خلال «أعمالنا» ومجلة «أفق» لتكون مرجعاً ملهماً للطالبات.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="py-16 bg-white border-y border-ofuqNavy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-        <span class="text-xs font-extrabold tracking-wider uppercase text-ofuqGold">ماذا تقدم أفق؟</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-ofuqNavy">خدمات تصنع فرقاً في طريقة ظهور فكرتك</h2>
-        <p class="text-sm sm:text-base text-ofuqNavy/75">مسارات متنوعة للدعم الإعلامي والتصميمي لتتناسب مع احتياجات المشاريع والأفكار.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="rounded-2xl p-7 bg-ofuqCream border border-ofuqNavy/10 flex flex-col justify-between card-hover">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-ofuqNavy text-ofuqGoldLight mb-4">المسار الأول • مثالي للأفكار الجديدة</span>
-            <h3 class="text-xl font-extrabold text-ofuqNavy mb-2">حقيبة الهوية التعريفية</h3>
-            <p class="text-sm text-ofuqNavy/75 mb-4">تأسيس البذرة البصرية والاتصالية للفكرة لتظهر بصورة واضحة ومميزة منذ خطوتها الأولى.</p>
-            <ul class="space-y-2 text-xs sm:text-sm text-ofuqNavy/85 mb-6">
-              <li>• تحديد لوحة الألوان والخطوط والروح البصرية للمشروع</li>
-              <li>• صياغة رسالة تعريفية مختصرة وجذابة (Elevator Pitch)</li>
-              <li>• تصميم بطاقة تعريفية أو بوستر إطلاق للفكرة</li>
-            </ul>
-          </div>
-          <a href="#pitch-form" onclick="selectTrack('حقيبة الهوية التعريفية')" class="block text-center py-2.5 rounded-xl bg-ofuqNavy text-white font-bold text-sm hover:bg-ofuqNavyLight transition">
-            اختيار هذا المسار في الطلب
-          </a>
-        </div>
-
-        <div class="rounded-2xl p-7 bg-ofuqNavy text-white border-2 border-ofuqGold flex flex-col justify-between shadow-lg card-hover">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-ofuqGold text-ofuqNavy mb-4">المسار الثاني • إعلام + تصميم</span>
-            <h3 class="text-xl font-extrabold text-ofuqGoldLight mb-2">الهوية الإعلامية المتكاملة</h3>
-            <p class="text-sm text-white/80 mb-4">منظومة متكاملة توحد الرسالة الاتصالية مع التصاميم الجاهزة للنشر والتعريف بالمشروع باحتراف.</p>
-            <ul class="space-y-2 text-xs sm:text-sm text-white/90 mb-6">
-              <li>• دليل هوية بصرية وإعلامية مبسط ومتناسق</li>
-              <li>• مجموعة قوالب تصاميم لمنصات التواصل الاجتماعي</li>
-              <li>• كتابة نصوص تعريفية ومحتوى إعلامي أولي</li>
-              <li>• مواءمة النبرة الاتصالية مع طبيعة الجمهور المستهدف</li>
-            </ul>
-          </div>
-          <a href="#pitch-form" onclick="selectTrack('الهوية الإعلامية المتكاملة')" class="block text-center py-2.5 rounded-xl bg-ofuqGold text-ofuqNavy font-extrabold text-sm hover:bg-ofuqGoldLight transition">
-            اختيار هذا المسار في الطلب
-          </a>
-        </div>
-
-        <div class="rounded-2xl p-7 bg-ofuqCream border border-ofuqNavy/10 flex flex-col justify-between card-hover">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-ofuqNavy text-ofuqGoldLight mb-4">المسار الثالث • للمشاريع الجاهزة للظهور</span>
-            <h3 class="text-xl font-extrabold text-ofuqNavy mb-2">مواد الحملة والتعريف</h3>
-            <p class="text-sm text-ofuqNavy/75 mb-4">تجهيز المواد الإعلامية والتصاميم الترويجية لدعم إطلاق مشروع أو مبادرة أو عرض فكرة.</p>
-            <ul class="space-y-2 text-xs sm:text-sm text-ofuqNavy/85 mb-6">
-              <li>• تصاميم إعلانية وتعريفية متوافقة مع الهوية</li>
-              <li>• ملف تعريفي منظم لعرض الفكرة على الداعمين أو العملاء</li>
-              <li>• توجيه اتصالي حول كيفية تقديم المشروع بوضوح</li>
-            </ul>
-          </div>
-          <a href="#pitch-form" onclick="selectTrack('مواد الحملة والتعريف')" class="block text-center py-2.5 rounded-xl bg-ofuqNavy text-white font-bold text-sm hover:bg-ofuqNavyLight transition">
-            اختيار هذا المسار في الطلب
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-ofuqNavy text-white rounded-3xl p-7 sm:p-10 border border-ofuqGold/30">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-extrabold tracking-wider uppercase text-ofuqGoldLight">كيف نعمل؟</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">من مجرد فكرة.. إلى هوية واضحة</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-white/75 max-w-md">
-          في أفق، نؤمن أن العمل الإعلامي الناجح يبدأ بالفهم قبل التنفيذ؛ لذلك تمر رحلة العمل بأربع خطوات واضحة.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white/5 border border-white/15 rounded-2xl p-5">
-          <div class="text-ofuqGoldLight font-extrabold text-sm mb-1">01 • نفهم فكرتك</div>
-          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">نتعرف على المشروع وأهدافه وطبيعة الجمهور الذي يرغب في الوصول إليه.</p>
-        </div>
-        <div class="bg-white/5 border border-white/15 rounded-2xl p-5">
-          <div class="text-ofuqGoldLight font-extrabold text-sm mb-1">02 • نحدد احتياجك</div>
-          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">نختار مسار الدعم المناسب بناءً على طبيعة الفكرة وما تحتاج إليه من عناصر إعلامية وتصميمية.</p>
-        </div>
-        <div class="bg-white/5 border border-white/15 rounded-2xl p-5">
-          <div class="text-ofuqGoldLight font-extrabold text-sm mb-1">03 • نصمم هويتك</div>
-          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">نعمل على إعداد المخرجات المتفق عليها بما يتناسب مع شخصية المشروع ورسالته.</p>
-        </div>
-        <div class="bg-white/5 border border-white/15 rounded-2xl p-5">
-          <div class="text-ofuqGoldLight font-extrabold text-sm mb-1">04 • نساعد فكرتك على الظهور</div>
-          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">نقدم المخرجات الإعلامية والتصميمية التي تساعد المشروع على التعريف بنفسه والتواصل مع جمهوره.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="magazine-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-gradient-to-l from-ofuqNavy to-ofuqNavyLight text-white rounded-3xl p-6 sm:p-9 border border-ofuqGold/40 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-      <div class="space-y-2.5 max-w-3xl">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-ofuqGold text-ofuqNavy">مجلة وكتيب أفق • من الفكرة إلى الأثر</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-ofuqGoldLight">تصفحي ملف مجلة وكتيب مبادرة «أفق»</h2>
-        <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
-          عند الضغط على فتح المجلة سيتم فتح ملف الكتيب والمجلة الخاص بنا مباشرة. تأكدي من رفع ملف PDF باسم <code class="px-1.5 py-0.5 rounded bg-white/10 text-ofuqGoldLight">ofuq-magazine.pdf</code> في مجلد المشروع على GitHub.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a id="magazineFileLink" href="ofuq-magazine.pdf" target="_blank" rel="noopener noreferrer" onclick="handleMagazineOpen(event)" class="px-6 py-3.5 rounded-xl bg-ofuqGold text-ofuqNavy font-extrabold text-sm hover:bg-ofuqGoldLight transition inline-flex items-center gap-2">
-          <span>فتح ملف المجلة</span>
-          <span>↗</span>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeMagazineModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إغلاق</button>
+        <a
+          href="./ofuq-magazine.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="magazine-open-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950"
+        >
+          فتح ملف PDF ↗
         </a>
-        <button type="button" onclick="openMagazineModal()" class="px-4 py-3.5 rounded-xl bg-white/10 border border-white/25 text-white font-bold text-xs sm:text-sm hover:bg-white/15 transition cursor-pointer">
-          ملخص المحتوى
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="works" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-      <div>
-        <span class="text-xs font-extrabold tracking-wider uppercase text-ofuqGold">أفق على أرض الواقع</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-ofuqNavy mt-1">أعمالنا (10 مشاريع)</h2>
-        <p class="text-sm sm:text-base text-ofuqNavy/75 mt-2 max-w-2xl">
-          نماذج ومخرجات تطبيقية نفذتها طالبات الفريق، مع مكان مخصص لصورة كل مشروع.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-ofuqNavy text-ofuqGoldLight transition">الكل (10)</button>
-        <button type="button" data-filter="هوية ومشاريع" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-ofuqNavy border border-ofuqNavy/15 hover:border-ofuqGold transition">هوية ومشاريع</button>
-        <button type="button" data-filter="إدارة واتصال" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-ofuqNavy border border-ofuqNavy/15 hover:border-ofuqGold transition">إدارة واتصال</button>
-        <button type="button" data-filter="تراث وتاريخ" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-ofuqNavy border border-ofuqNavy/15 hover:border-ofuqGold transition">تراث وتاريخ</button>
-        <button type="button" data-filter="توعية واقتصاد" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-ofuqNavy border border-ofuqNavy/15 hover:border-ofuqGold transition">توعية واقتصاد</button>
-      </div>
-    </div>
-
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-  <section id="team" class="py-16 bg-white border-y border-ofuqNavy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-        <span class="text-xs font-extrabold tracking-wider uppercase text-ofuqGold">نحن فريق أفق</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-ofuqNavy">فريق أفق</h2>
-        <p class="text-sm sm:text-base text-ofuqNavy/75">
-          نؤمن بأن لكل فكرة طموحة أفقاً أرحب حين تُصاغ رسالتها بوضوح وتُبرز هويتها بإتقان.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        <div class="rounded-2xl p-6 bg-ofuqCream border border-ofuqGold/30 text-center card-hover">
-          <div class="w-12 h-12 mx-auto rounded-full bg-ofuqNavy text-ofuqGoldLight font-extrabold flex items-center justify-center text-base mb-3">رغد</div>
-          <h3 class="font-extrabold text-ofuqNavy text-base">رغد جاسم</h3>
-        </div>
-
-        <div class="rounded-2xl p-6 bg-ofuqCream border border-ofuqGold/30 text-center card-hover">
-          <div class="w-12 h-12 mx-auto rounded-full bg-ofuqNavy text-ofuqGoldLight font-extrabold flex items-center justify-center text-base mb-3">حنين</div>
-          <h3 class="font-extrabold text-ofuqNavy text-base">حنين المحمد</h3>
-        </div>
-
-        <div class="rounded-2xl p-6 bg-ofuqCream border border-ofuqGold/30 text-center card-hover">
-          <div class="w-12 h-12 mx-auto rounded-full bg-ofuqNavy text-ofuqGoldLight font-extrabold flex items-center justify-center text-base mb-3">سارة</div>
-          <h3 class="font-extrabold text-ofuqNavy text-base">سارة البقمي</h3>
-        </div>
-
-        <div class="rounded-2xl p-6 bg-ofuqCream border border-ofuqGold/30 text-center card-hover">
-          <div class="w-12 h-12 mx-auto rounded-full bg-ofuqNavy text-ofuqGoldLight font-extrabold flex items-center justify-center text-base mb-3">مرام</div>
-          <h3 class="font-extrabold text-ofuqNavy text-base">مرام فهد</h3>
-        </div>
-
-        <div class="rounded-2xl p-6 bg-ofuqCream border border-ofuqGold/30 text-center card-hover">
-          <div class="w-12 h-12 mx-auto rounded-full bg-ofuqNavy text-ofuqGoldLight font-extrabold flex items-center justify-center text-base mb-3">ريناد</div>
-          <h3 class="font-extrabold text-ofuqNavy text-base">ريناد الحربي</h3>
-        </div>
-      </div>
-
-      <div class="mt-8 text-center">
-        <p class="inline-block px-5 py-2.5 rounded-full bg-ofuqNavy text-ofuqGoldLight font-extrabold text-xs sm:text-sm">
-          نحن فريق أفق: رغد جاسم • حنين المحمد • سارة البقمي • مرام فهد • ريناد الحربي
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="pitch-form" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-3xl p-7 sm:p-10 border border-ofuqNavy/10 shadow-md">
-      <div class="text-center mb-8 space-y-2">
-        <span class="text-xs font-extrabold tracking-wider uppercase text-ofuqGold">قدمي فكرتك الآن</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-ofuqNavy">نموذج طلب الدعم الإعلامي والتصميمي</h2>
-        <p class="text-xs sm:text-sm text-ofuqNavy/75">
-          طرح الفكرة، تعبئة النموذج وتوضيح الاحتياج، ثم التخطيط والتنفيذ المناسب لتسليم المخرجات.
-        </p>
-      </div>
-
-      <form id="ofuqRequestForm" class="space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-ofuqNavy mb-1.5">الاسم الكامل</label>
-            <input type="text" required placeholder="اكتبي اسمكِ هنا" class="w-full px-4 py-2.5 rounded-xl bg-ofuqCream border border-ofuqNavy/15 text-sm focus:outline-none focus:border-ofuqGold" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-ofuqNavy mb-1.5">البريد الإلكتروني أو وسيلة التواصل</label>
-            <input type="text" required placeholder="example@domain.com أو حساب تواصل" class="w-full px-4 py-2.5 rounded-xl bg-ofuqCream border border-ofuqNavy/15 text-sm focus:outline-none focus:border-ofuqGold" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-ofuqNavy mb-1.5">اسم المشروع أو المبادرة أو الفكرة</label>
-            <input type="text" required placeholder="مثال: مبادرة أو مشروع طلابي" class="w-full px-4 py-2.5 rounded-xl bg-ofuqCream border border-ofuqNavy/15 text-sm focus:outline-none focus:border-ofuqGold" />
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-ofuqNavy mb-1.5">المسار المطلوب</label>
-            <select id="trackSelect" class="w-full px-4 py-2.5 rounded-xl bg-ofuqCream border border-ofuqNavy/15 text-sm focus:outline-none focus:border-ofuqGold">
-              <option value="حقيبة الهوية التعريفية">حقيبة الهوية التعريفية</option>
-              <option value="الهوية الإعلامية المتكاملة">الهوية الإعلامية المتكاملة</option>
-              <option value="مواد الحملة والتعريف">مواد الحملة والتعريف</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs sm:text-sm font-bold text-ofuqNavy mb-1.5">نبذة عن الفكرة واحتياجكِ الإعلامي أو التصميمي</label>
-          <textarea rows="4" required placeholder="اشرحي باختصار فكرة مشروعكِ، جمهوركِ المستهدف، وما الذي تحتاجينه من أفق..." class="w-full px-4 py-2.5 rounded-xl bg-ofuqCream border border-ofuqNavy/15 text-sm focus:outline-none focus:border-ofuqGold"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-ofuqNavy text-ofuqGoldLight font-extrabold text-sm sm:text-base hover:bg-ofuqNavyLight transition cursor-pointer">
-          إرسال الطلب إلى فريق أفق
-        </button>
-      </form>
-
-      <div id="formSuccessMessage" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold text-center">
-        تم تسجيل طلبكِ بنجاح ضمن مسودات عرض مبادرة «أفق»! يسعدنا دعم فكرتكِ وتطوير هويتها.
-      </div>
-    </div>
-  </section>
-  <footer class="bg-ofuqNavy text-white border-t border-ofuqGold/30 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
-      <div>
-        <div class="font-extrabold text-lg text-ofuqGoldLight">مبادرة أفق • حملة إعلامية لطالبات العلاقات العامة</div>
-        <p class="text-xs sm:text-sm text-white/75 mt-1">
-          نحن فريق أفق: رغد جاسم • حنين المحمد • سارة البقمي • مرام فهد • ريناد الحربي
-        </p>
-      </div>
-      <div class="text-xs text-white/70 space-y-1">
-        <div>نمنح الأفكار الطموحة أفقاً إعلامياً يليق بحضورها وأثرها</div>
-        <div class="text-ofuqGoldLight/80">هوية • اتصال • أثر</div>
-      </div>
-    </div>
-  </footer>
-
-  <div id="magazineModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white text-ofuqNavy rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-ofuqGold/40 shadow-2xl">
-      <div class="flex items-start justify-between gap-4 border-b border-ofuqNavy/10 pb-4 mb-5">
-        <div>
-          <span class="text-xs font-extrabold text-ofuqGold">من الفكرة إلى الأثر</span>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-ofuqNavy">كتيب ومجلة مبادرة «أفق»</h3>
-        </div>
-        <button type="button" onclick="closeMagazineModal()" class="px-3 py-1.5 rounded-xl bg-ofuqCream hover:bg-ofuqNavy hover:text-white text-xs font-extrabold transition cursor-pointer">
-          إغلاق ✕
-        </button>
-      </div>
-      <div class="space-y-4 text-xs sm:text-sm leading-relaxed text-ofuqNavy/85">
-        <p><strong>ملف المجلة والكتيب:</strong> عند الضغط على «فتح ملف المجلة» يفتح الموقع ملف المجلة مباشرة (<code class="px-1.5 py-0.5 rounded bg-ofuqCream">ofuq-magazine.pdf</code>).</p>
-        <p><strong>من نحن:</strong> مبادرة وحملة إعلامية بأيدي طالبات العلاقات العامة، تمنح الأفكار والمشاريع والمبادرات الطلابية أفقاً إعلامياً يليق بحضورها وأثرها.</p>
-        <p><strong>لماذا أفق؟</strong> لأن الفكرة الجيدة تستحق حضوراً مميزاً، ووضوح الرسالة والهوية الإعلامية يربط المشروع بجمهوره ويبني الثقة.</p>
-        <p><strong>ماذا تقدم أفق؟</strong> ثلاثة مسارات رئيسية: حقيبة الهوية التعريفية، الهوية الإعلامية المتكاملة، ومواد الحملة والتعريف.</p>
-        <p><strong>كيف نعمل؟</strong> نفهم فكرتك → نحدد احتياجك → نصمم هويتك → نساعد فكرتك على الظهور.</p>
       </div>
     </div>
   </div>
 
-  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white text-ofuqNavy rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 border border-ofuqGold/40 shadow-2xl">
-      <div class="flex items-start justify-between gap-4 border-b border-ofuqNavy/10 pb-4 mb-4">
-        <div>
-          <span id="modalProjectCategory" class="text-xs font-extrabold text-ofuqGold"></span>
-          <h3 id="modalProjectTitle" class="text-xl font-extrabold text-ofuqNavy mt-0.5"></h3>
-        </div>
-        <button type="button" onclick="closeProjectModal()" class="px-3 py-1.5 rounded-xl bg-ofuqCream hover:bg-ofuqNavy hover:text-white text-xs font-extrabold transition cursor-pointer">
-          إغلاق ✕
-        </button>
-      </div>
-      <div id="modalProjectImageWrap" class="mb-4 rounded-2xl overflow-hidden border border-ofuqGold/25 bg-ofuqCream">
-        <img id="modalProjectImage" src="" alt="" class="w-full h-52 object-cover hidden" />
-        <div id="modalProjectImagePlaceholder" class="p-6 text-center text-xs text-ofuqNavy/65">
-          لم تُضاف صورة بعد لهذا المشروع — أضيفي رابط الصورة في خانة <code class="font-bold">image</code> داخل الكود لتظهر هنا تلقائياً.
-        </div>
-      </div>
-      <div class="space-y-3 text-xs sm:text-sm text-ofuqNavy/85 leading-relaxed">
-        <p id="modalProjectDesc"></p>
-        <div class="p-3.5 rounded-2xl bg-ofuqCream border border-ofuqGold/25">
-          <div class="font-extrabold text-ofuqNavy text-xs mb-1">الطالبة:</div>
-          <div id="modalProjectStudent" class="text-xs font-semibold text-ofuqNavy/80"></div>
-        </div>
-      </div>
-    </div>
-  </div>
   <script>
-    const MAGAZINE_FILE_URL = "ofuq-magazine.pdf";
-const MAGAZINE_FILE_URL = "./ofuq-magazine.pdf";
+    const MAGAZINE_FILE_URL = './ofuq-magazine.pdf';
 
-const ofuqProjects = [
-  {
-    id: 1,
-    title: "شركة الاتصالات السعودية (stc)",
-    category: "إدارة واتصال",
-    student: "رغد جاسم",
-    images: [
-      "IMG_3036.jpeg",
-      "IMG_3037.jpeg",
-      "IMG_3038.jpeg"
-    ],
-    image: "IMG_3036.jpeg",
-    summary: "تحليل إداري وتسويقي يستعرض الرؤية والرسالة، الهيكل التنظيمي، الوظائف الإدارية، والمزيج التسويقي.",
-    details: "دراسة تطبيقية لإحدى أبرز شركات الاتصالات والتقنية، مع ربط الممارسات الإدارية والتسويقية بالأثر المؤسسي."
-  },
-  {
-    id: 2,
-    title: "شركة بصحبة قهوة",
-    category: "هوية ومشاريع",
-    student: "رغد جاسم",
-    images: [
-      "IMG_3039.jpeg",
-      "IMG_3040.jpeg",
-      "IMG_3041.jpeg"
-    ],
-    image: "IMG_3039.jpeg",
-    summary: "مشروع تأسيس شركة ذات مسؤولية محدودة لمقهى مختص وتصميم بطاقة دعوة الافتتاح.",
-    details: "تحويل فكرة مقهى مختص إلى كيان مؤسسي منظم مع إعداد هوية تعريفية وتصاميم دعوة افتتاح تعكس روح الضيافة."
-  },
-  {
-    id: 3,
-    title: "قرية رجال ألمع التراثية",
-    category: "تراث وتاريخ",
-    student: "حنين المحمد",
-    images: [
-      "IMG_3048.jpeg",
-      "IMG_3049.jpeg",
-      "IMG_3050.jpeg"
-    ],
-    image: "IMG_3048.jpeg",
-    summary: "توثيق العمارة التراثية والهوية الثقافية لقرية رجال ألمع.",
-    details: "إبراز الطابع المعماري الفريد والتراث الأصيل لقرية رجال ألمع ضمن الهوية الثقافية."
-  },
-  {
-    id: 4,
-    title: "مقبرة نفر حرن بتاح في سقارة (أسرار الفن المصري)",
-    category: "فنون وآثار",
-    images: [
-      "IMG_3052.jpeg",
-      "IMG_3053.jpeg",
-      "IMG_3054.jpeg"
-    ],
-    image: "IMG_3052.jpeg",
-    summary: "استعراض أسرار الفن المصري القديم وتفاصيل مقبرة نفر حرن بتاح في سقارة.",
-    details: "قراءة بصرية وثقافية في النقوش والفنون المصرية القديمة في سقارة."
-  },
-  {
-    id: 5,
-    title: "أفران الحطب",
-    category: "تراث وهوية",
-    images: [
-      "IMG_3056.jpeg",
-      "IMG_3057.jpeg",
-      "IMG_3058.jpeg"
-    ],
-    image: "IMG_3056.jpeg",
-    summary: "توثيق تجربة أفران الحطب التقليدية وأثرها الثقافي.",
-    details: "استعراض تفاصيل أفران الحطب وما تمثله من تجربة أصيلة وحضور اجتماعي."
-  },
-  {
-    id: 6,
-    title: "مشروع معجون الأسنان",
-    category: "دراسة منتج",
-    images: [
-      "IMG_3060.jpeg",
-      "IMG_3061.jpeg",
-      "IMG_3062.jpeg"
-    ],
-    image: "IMG_3060.jpeg",
-    summary: "عرض وتحليل عناصر المشروع المرتبط بمنتج معجون الأسنان.",
-    details: "توثيق مخرجات وصور المشروع الخاص بمنتج معجون الأسنان."
-  },
-  {
-    id: 7,
-    title: "مشروع المتحف البريطاني",
-    category: "ثقافة ومتاحف",
-    images: [
-      "IMG_3064.jpeg",
-      "IMG_3065.jpeg",
-      "IMG_3066.jpeg"
-    ],
-    image: "IMG_3064.jpeg",
-    summary: "قراءة في تجربة المتحف البريطاني ودوره الثقافي والمعرفي.",
-    details: "استعراض مقتنيات وتجربة المتحف البريطاني ضمن ملف المشاريع."
-  },
-  {
-    id: 8,
-    title: "قهوة سمر",
-    category: "مشاريع وفعاليات",
-    images: [
-      "IMG_3067.jpeg",
-      "IMG_3068.jpeg",
-      "IMG_3069.jpeg"
-    ],
-    image: "IMG_3067.jpeg",
-    summary: "استعراض تفاصيل ومخرجات مشروع قهوة سمر.",
-    details: "توثيق هوية وتجربة مشروع قهوة سمر عبر الصور والمخرجات."
-  },
-  {
-    id: 9,
-    title: "الترفيه",
-    category: "فعاليات وترفيه",
-    images: [
-      "IMG_3072.jpeg",
-      "IMG_3073.jpeg",
-      "IMG_3074.jpeg"
-    ],
-    image: "IMG_3072.jpeg",
-    summary: "تسليط الضوء على جوانب قطاع الترفيه وتجارب الجمهور.",
-    details: "استعراض صور ومخرجات مشروع الترفيه."
-  },
-  {
-    id: 10,
-    title: "نادي التكوين",
-    category: "مبادرات وأندية",
-    images: [
-      "IMG_3076.jpeg",
-      "IMG_3077.jpeg",
-      "IMG_3078.jpeg"
-    ],
-    image: "IMG_3076.jpeg",
-    summary: "استعراض أنشطة ومبادرات نادي التكوين وأهدافه.",
-    details: "توثيق مشاركة ومخرجات نادي التكوين."
-  }
-];  function renderProjects(filter = 'all') {
-    const container =
-      document.getElementById('projectsGrid') ||
-      document.querySelector('.projects-grid') ||
-      document.querySelector('[data-projects-container]') ||
-      document.querySelector('#projectsSection .grid') ||
-      document.querySelector('main .grid');
+    const ofuqProjects = [
+      {
+        id: 1,
+        title: "هوية مبادرة أفق",
+        category: "هوية ومشاريع",
+        images: [
+          "IMG_3036.jpeg",
+          "IMG_3037.jpeg",
+          "IMG_3038.jpeg"
+        ],
+        image: "IMG_3036.jpeg",
+        summary: "بناء الهوية البصرية والرسالة الإعلامية لمبادرة أفق.",
+        details: "توثيق مخرجات الهوية البصرية وتطبيقاتها عبر صور المشروع."
+      },
+      {
+        id: 2,
+        title: "مشروع التواصل المؤسسي",
+        category: "إدارة واتصال",
+        images: [
+          "IMG_3039.jpeg",
+          "IMG_3040.jpeg",
+          "IMG_3041.jpeg"
+        ],
+        image: "IMG_3039.jpeg",
+        summary: "تطوير أدوات الاتصال الداخلي والخارجي وبناء الرسائل الإعلامية.",
+        details: "استعراض مخرجات ومواد التواصل المؤسسي للمبادرة."
+      },
+      {
+        id: 3,
+        title: "توثيق التراث والهوية",
+        category: "تراث وتاريخ",
+        images: [
+          "IMG_3048.jpeg",
+          "IMG_3049.jpeg",
+          "IMG_3050.jpeg"
+        ],
+        image: "IMG_3048.jpeg",
+        summary: "إبراز الجوانب التراثية والثقافية بأسلوب إعلامي معاصر.",
+        details: "توثيق الصور والمشاهد الخاصة بمشروع التراث والهوية."
+      },
+      {
+        id: 4,
+        title: "الوعي الاقتصادي والمالي",
+        category: "توعية واقتصاد",
+        images: [
+          "IMG_3052.jpeg",
+          "IMG_3053.jpeg",
+          "IMG_3054.jpeg"
+        ],
+        image: "IMG_3052.jpeg",
+        summary: "نشر الوعي الاقتصادي والمالي بأسلوب مبسط ومؤثر.",
+        details: "استعراض مخرجات حملة التوعية الاقتصادية."
+      },
+      {
+        id: 5,
+        title: "إدارة الفعاليات الميدانية",
+        category: "إدارة واتصال",
+        images: [
+          "IMG_3056.jpeg",
+          "IMG_3057.jpeg",
+          "IMG_3058.jpeg"
+        ],
+        image: "IMG_3056.jpeg",
+        summary: "تخطيط وتنظيم الفعاليات والأنشطة الميدانية للطالبات.",
+        details: "توثيق مراحل تنظيم وتنفيذ الفعاليات الميدانية."
+      },
+      {
+        id: 6,
+        title: "المحتوى المرئي والفلوقات",
+        category: "هوية ومشاريع",
+        images: [
+          "IMG_3060.jpeg",
+          "IMG_3061.jpeg",
+          "IMG_3062.jpeg"
+        ],
+        image: "IMG_3060.jpeg",
+        summary: "إنتاج وتصوير وإخراج المواد المرئية والفلوقات التعريفية.",
+        details: "استعراض لقطات ومخرجات التصوير والإخراج."
+      },
+      {
+        id: 7,
+        title: "ذاكرة المكان والمجتمع",
+        category: "تراث وتاريخ",
+        images: [
+          "IMG_3064.jpeg",
+          "IMG_3065.jpeg",
+          "IMG_3066.jpeg"
+        ],
+        image: "IMG_3064.jpeg",
+        summary: "توثيق القصص والمشاهد المرتبطة بالمكان والمجتمع المحلي.",
+        details: "توثيق صور المشروع ومخرجاته البصرية."
+      },
+      {
+        id: 8,
+        title: "مبادرات الأثر المجتمعي",
+        category: "توعية واقتصاد",
+        images: [
+          "IMG_3067.jpeg",
+          "IMG_3068.jpeg",
+          "IMG_3069.jpeg"
+        ],
+        image: "IMG_3067.jpeg",
+        summary: "تسليط الضوء على المبادرات ذات الأثر المستدام والتنموي.",
+        details: "استعراض نتائج ومخرجات مبادرات الأثر المجتمعي."
+      },
+      {
+        id: 9,
+        title: "الترفيه",
+        category: "إدارة واتصال",
+        images: [
+          "IMG_3072.jpeg",
+          "IMG_3073.jpeg",
+          "IMG_3074.jpeg"
+        ],
+        image: "IMG_3072.jpeg",
+        summary: "تسليط الضوء على جوانب قطاع الترفيه وتجارب الجمهور.",
+        details: "استعراض صور ومخرجات مشروع الترفيه."
+      },
+      {
+        id: 10,
+        title: "نادي التكوين",
+        category: "هوية ومشاريع",
+        images: [
+          "IMG_3076.jpeg",
+          "IMG_3077.jpeg",
+          "IMG_3078.jpeg"
+        ],
+        image: "IMG_3076.jpeg",
+        summary: "استعراض أنشطة ومبادرات نادي التكوين وأهدافه.",
+        details: "توثيق مشاركة ومخرجات نادي التكوين."
+      }
+    ];
 
-    if (!container) return;
+    let currentFilter = 'all';
 
-    const list =
-      filter === 'all'
-        ? ofuqProjects
-        : ofuqProjects.filter((p) => p.category === filter);
+    function getProjectsContainer() {
+      return (
+        document.getElementById('projectsGrid') ||
+        document.querySelector('.projects-grid') ||
+        document.querySelector('[data-projects-container]') ||
+        document.querySelector('#projects .grid') ||
+        document.querySelector('#projectsSection .grid') ||
+        document.querySelector('main .grid')
+      );
+    }
 
-    container.innerHTML = list
-      .map((project) => {
-        const coverImg = (project.images && project.images[0]) || project.image || '';
-        return `
-          <article class="project-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col justify-between" data-project-id="${project.id}">
-            <div>
-              <div class="aspect-[4/3] w-full bg-slate-100 overflow-hidden">
-                <img
-                  src="${coverImg}"
-                  alt="${project.title}"
-                  loading="lazy"
-                  class="w-full h-full object-cover"
-                  onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-                />
-                <div class="hidden w-full h-full items-center justify-center text-xs text-slate-500 p-4 text-center">
-                  تعذر تحميل الصورة (${coverImg})
+    function renderProjects(filter = 'all') {
+      currentFilter = filter;
+      const container = getProjectsContainer();
+      if (!container) return;
+
+      const list =
+        filter === 'all'
+          ? ofuqProjects
+          : ofuqProjects.filter((p) => p.category === filter);
+
+      container.innerHTML = list
+        .map((project) => {
+          const imgs = Array.isArray(project.images) && project.images.length
+            ? project.images
+            : [project.image || ''];
+          const coverImg = imgs[0] || '';
+
+          return `
+            <article class="project-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col justify-between hover:shadow-md transition" data-project-id="${project.id}">
+              <div>
+                <div class="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden cursor-pointer" onclick="openProjectModal(${project.id})">
+                  <img
+                    src="${coverImg}"
+                    alt="${project.title}"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden w-full h-full items-center justify-center text-xs text-slate-500 p-4 text-center">
+                    تعذر تحميل الصورة (${coverImg})
+                  </div>
+                  <span class="absolute bottom-2.5 left-2.5 bg-slate-950/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                    ${imgs.length} صور
+                  </span>
+                </div>
+
+                <div class="p-5">
+                  <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full mb-2">
+                    ${project.category}
+                  </span>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-2">${project.title}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-3">${project.summary || ''}</p>
                 </div>
               </div>
-              <div class="p-5">
-                <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full mb-2">${project.category}</span>
-                <h3 class="text-lg font-extrabold text-slate-900 mb-2">${project.title}</h3>
-                <p class="text-sm text-slate-600 leading-relaxed mb-3">${project.summary || ''}</p>
-                ${project.student ? `<p class="text-xs font-semibold text-slate-500">الطالبة: ${project.student}</p>` : ''}
+
+              <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-50">
+                <span class="text-xs text-slate-500">${project.details || ''}</span>
+                <button
+                  type="button"
+                  onclick="openProjectModal(${project.id})"
+                  class="text-xs font-extrabold text-amber-700 hover:text-amber-800 shrink-0 mr-2"
+                >
+                  عرض الصور ←
+                </button>
               </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-  }
-
-  document.querySelectorAll('.filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach((b) => {
-        b.classList.remove('bg-ofuqNavy', 'text-white', 'font-extrabold');
-      });
-      btn.classList.add('bg-ofuqNavy', 'text-white', 'font-extrabold');
-      renderProjects(btn.dataset.filter || 'all');
-    });
-  });
-
-  function handleMagazineOpen() {
-    const linkEl = document.getElementById('magazineFileLink');
-    if (linkEl) {
-      linkEl.href = MAGAZINE_FILE_URL;
-      linkEl.setAttribute('target', '_blank');
-      linkEl.setAttribute('rel', 'noopener noreferrer');
+            </article>
+          `;
+        })
+        .join('');
     }
-  }
 
-  function openMagazineModal() {
-    handleMagazineOpen();
-    const modal = document.getElementById('magazineModal');
-    if (modal) modal.classList.remove('hidden');
-  }
+    function openProjectModal(projectId) {
+      const project = ofuqProjects.find((p) => p.id === projectId);
+      if (!project) return;
 
-  function closeMagazineModal() {
-    const modal = document.getElementById('magazineModal');
-    if (modal) modal.classList.add('hidden');
-  }
+      const imgs = Array.isArray(project.images) && project.images.length
+        ? project.images
+        : [project.image || ''];
 
-  function selectTrack(trackName) {
-    const select = document.getElementById('trackSelect');
-    if (select) select.value = trackName;
-  }
+      document.getElementById('modalProjectCategory').textContent = project.category;
+      document.getElementById('modalProjectTitle').textContent = project.title;
+      document.getElementById('modalProjectSummary').textContent = project.summary || '';
+      document.getElementById('modalProjectDetails').textContent = project.details || '';
 
-  const requestForm = document.getElementById('ofuqRequestForm');
-  if (requestForm) {
-    requestForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const successMsg = document.getElementById('formSuccessMessage');
-      if (successMsg) successMsg.classList.remove('hidden');
-      this.reset();
+      const mainImg = document.getElementById('modalProjectImage');
+      mainImg.src = imgs[0] || '';
+      mainImg.alt = project.title;
+
+      const thumbsContainer = document.getElementById('modalThumbnails');
+      thumbsContainer.innerHTML = imgs
+        .map(
+          (src, idx) => `
+            <button
+              type="button"
+              onclick="setModalImage('${src}', ${idx})"
+              class="w-20 h-14 rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-amber-500' : 'border-transparent'} shrink-0 bg-slate-100"
+            >
+              <img src="${src}" alt="${project.title} ${idx + 1}" class="w-full h-full object-cover" />
+            </button>
+          `
+        )
+        .join('');
+
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+
+    function setModalImage(src, activeIndex) {
+      const mainImg = document.getElementById('modalProjectImage');
+      mainImg.src = src;
+      const buttons = document.querySelectorAll('#modalThumbnails button');
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle('border-amber-500', idx === activeIndex);
+        btn.classList.toggle('border-transparent', idx !== activeIndex);
+      });
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    function handleMagazineOpen() {
+      const url = MAGAZINE_FILE_URL || './ofuq-magazine.pdf';
+
+      const linkEl = document.getElementById('magazineFileLink');
+      if (linkEl) {
+        linkEl.setAttribute('href', url);
+        linkEl.setAttribute('target', '_blank');
+        linkEl.setAttribute('rel', 'noopener noreferrer');
+      }
+
+      document.querySelectorAll('a, button').forEach((el) => {
+        const text = (el.textContent || '').trim();
+        const isMagazineControl =
+          el.id === 'magazineFileLink' ||
+          el.classList.contains('magazine-open-btn') ||
+          text.includes('فتح ملف المجلة') ||
+          text.includes('فتح ملف PDF');
+
+        if (isMagazineControl) {
+          if (el.tagName === 'A') {
+            el.setAttribute('href', url);
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            el.onclick = function (e) {
+              e.preventDefault();
+              window.open(url, '_blank', 'noopener,noreferrer');
+            };
+          }
+        }
+      });
+    }
+
+    function openMagazineModal() {
+      handleMagazineOpen();
+      const modal = document.getElementById('magazineModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMagazineModal() {
+      const modal = document.getElementById('magazineModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectTrack(trackName) {
+      const select = document.getElementById('trackSelect');
+      if (select) select.value = trackName;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-ofuqNavy', 'text-white', 'font-extrabold');
+          b.classList.add('bg-white', 'text-slate-700', 'font-bold');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'font-bold');
+        btn.classList.add('bg-ofuqNavy', 'text-white', 'font-extrabold');
+        renderProjects(btn.dataset.filter || 'all');
+      });
     });
-  }
 
-  handleMagazineOpen();
-  renderProjects('all');
-</script>
+    const requestForm = document.getElementById('ofuqRequestForm');
+    if (requestForm) {
+      requestForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const successMsg = document.getElementById('formSuccessMessage');
+        if (successMsg) successMsg.classList.remove('hidden');
+        this.reset();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      handleMagazineOpen();
+      renderProjects(currentFilter);
+    });
+
+    handleMagazineOpen();
+    renderProjects('all');
+  </script>
 </body>
 </html>
