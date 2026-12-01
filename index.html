@@ -481,204 +481,140 @@
   </div>
   <script>
     const MAGAZINE_FILE_URL = "ofuq-magazine.pdf";
+const MAGAZINE_FILE_URL = "./ofuq-magazine.pdf";
 
-    const ofuqProjects = [
-      {
-        id: 1,
-        title: "شركة الاتصالات السعودية (stc)",
-        category: "إدارة واتصال",
-        student: "رغد جاسم",
-        image: "",
-        summary: "تحليل إداري وتسويقي يستعرض الرؤية والرسالة، الهيكل التنظيمي، الوظائف الإدارية، والمزيج التسويقي (4Ps).",
-        details: "دراسة تطبيقية شاملة توضح كيفية إدارة وتواصل إحدى أبرز شركات الاتصالات والتقنية، مع ربط الممارسات الإدارية والتسويقية بالأثر المؤسسي."
-      },
-      {
-        id: 2,
-        title: "شركة بصحبة قهوة",
-        category: "هوية ومشاريع",
-        student: "رغد جاسم",
-        image: "",
-        summary: "مشروع تأسيس شركة ذات مسؤولية محدودة لمقهى مختص وتصميم بطاقة دعوة الافتتاح.",
-        details: "توثيق متكامل لتحويل فكرة مقهى مختص إلى كيان مؤسسي منظم مع إعداد هوية تعريفية وتصاميم دعوة افتتاح تعكس روح الضيافة."
-      },
-      {
-        id: 3,
-        title: "قرية رجال ألمع التراثية",
-        category: "تراث وتاريخ",
-        student: "حنين المحمد",
-        image: "",
-        summary: "بروشور تعريفي يبرز تاريخ القرية الممتد لأكثر من 700 عام وطرازها المعماري وفن القط العسيري.",
-        details: "مادة تعريفية وتراثية تسلط الضوء على القيمة التاريخية والمعمارية لرجال ألمع وأهمية صون التراث المحلي وتقديمه للزوار بأسلوب جاذب."
-      },
-      {
-        id: 4,
-        title: "مقبرة نفر حرن بتاح في سقارة",
-        category: "تراث وتاريخ",
-        student: "حنين المحمد",
-        image: "",
-        summary: "تقرير بصري يستعرض القيمة الأثرية والفنية والتخطيط المعماري للمقبرة ومشاهد الحياة اليومية.",
-        details: "قراءة تاريخية وفنية مبسطة توضح رمزية النقوش وتخطيط المقبرة في سقارة وأثر التوثيق البصري في إيصال المعلومة التاريخية بوضوح."
-      },
-      {
-        id: 5,
-        title: "مقهى سَمَر",
-        category: "هوية ومشاريع",
-        student: "سارة البقمي",
-        image: "",
-        summary: "هوية بصرية لمقهى محلي مستوحاة من تراث المنطقة (السدو، الدلة، القهوة العربية، والهيل) وتطبيقاتها.",
-        details: "تصميم شعار ولوحة ألوان وتطبيقات عملية تشمل الأكواب وقوائم الطعام وحسابات التواصل الاجتماعي لتعزيز حضور المقهى وتميزه."
-      },
-      {
-        id: 6,
-        title: "المتحف البريطاني",
-        category: "تراث وتاريخ",
-        student: "سارة البقمي",
-        image: "",
-        summary: "كتيب تعريفي يستعرض حضارات العالم وتاريخ المتحف وأبرز أقسامه وأسلوب العرض فيه.",
-        details: "إعداد محتوى تعريفي منظم يبرز تنوع المقتنيات الحضارية وكيفية تقديم المحتوى الثقافي والمتحفي بصورة واضحة وممتعة للقارئ."
-      },
-      {
-        id: 7,
-        title: "أفران الحطب",
-        category: "توعية واقتصاد",
-        student: "مرام فهد",
-        image: "",
-        summary: "دراسة اقتصادية لربط مفهوم المنافسة الاحتكارية بأفران الحطب مع تصميم شعار وهوية بصرية عصرية بطابع تراثي.",
-        details: "دمج التحليل الاقتصادي مع الهوية البصرية لإبراز تميز المنتج وطبيعة المنافسة في السوق وتقديم هوية تحافظ على الأصالة."
-      },
-      {
-        id: 8,
-        title: "قضية معجون الأسنان السام في البرازيل",
-        category: "توعية واقتصاد",
-        student: "مرام فهد",
-        image: "",
-        summary: "حملة توعوية وتحليل أخلاقي واتصالي لواقعة تلوث منتج ورسائل توعوية لحماية المستهلك.",
-        details: "دراسة حالة إعلامية وأخلاقية تبرز أهمية الشفافية، المسؤولية تجاه الجمهور، وصياغة رسائل توعوية تحمي المستهلك وتعزز الوعي."
-      },
-      {
-        id: 9,
-        title: "الهيئة العامة للترفيه",
-        category: "إدارة واتصال",
-        student: "ريناد الحربي",
-        image: "",
-        summary: "نموذج اتصالي وتنظيمي يبرز دور قطاع الترفيه والفعاليات في جودة الحياة وبناء التجارب.",
-        details: "استعراض أبعاد العمل التنظيمي والاتصالي في قطاع الترفيه وكيفية بناء تجربة متكاملة تخاطب مختلف فئات الجمهور."
-      },
-      {
-        id: 10,
-        title: "نادي تكوين",
-        category: "هوية ومشاريع",
-        student: "ريناد الحربي",
-        image: "",
-        summary: "مشروع تطوير وهوية لمبادرة/نادٍ طلابي لدعم التفاعل وبناء المجتمع الطلابي.",
-        details: "صياغة رؤية وتوجه يعزز مشاركة الطالبات ويمنح النادي هوية واضحة تساعده على التواصل الفعال واستقطاب الأعضاء والأفكار."
-      }
-    ];
-
-    const projectsGrid = document.getElementById('projects-grid');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-
-    function renderProjects(filter = 'all') {
-      projectsGrid.innerHTML = '';
-      const filtered = filter === 'all'
-        ? ofuqProjects
-        : ofuqProjects.filter(p => p.category === filter);
-
-      filtered.forEach(project => {
-        const hasImage = project.image && project.image.trim() !== '';
-        const mediaBlock = hasImage
-          ? `<img src="${project.image}" alt="${project.title}" class="w-full h-44 object-cover rounded-xl mb-4 border border-ofuqGold/25" />`
-          : `<div class="w-full h-36 rounded-xl mb-4 border border-dashed border-ofuqGold/40 bg-ofuqCream flex flex-col items-center justify-center text-center px-3">
-               <span class="text-xs font-extrabold text-ofuqNavy/70">مساحة صورة المشروع</span>
-               <span class="text-[11px] text-ofuqNavy/50 mt-0.5">أضيفي رابط الصورة في حقل image</span>
-             </div>`;
-
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-6 border border-ofuqNavy/10 shadow-xs flex flex-col justify-between card-hover';
-        card.innerHTML = `
-          <div>
-            ${mediaBlock}
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-ofuqCream text-ofuqNavy border border-ofuqGold/30">${project.category}</span>
-              <span class="text-xs font-bold text-ofuqGold">#${String(project.id).padStart(2, '0')}</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-ofuqNavy mb-2">${project.title}</h3>
-            <p class="text-xs sm:text-sm text-ofuqNavy/75 leading-relaxed mb-4">${project.summary}</p>
-          </div>
-          <div class="pt-3 border-t border-ofuqNavy/10 flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-ofuqNavy/75">${project.student}</span>
-            <button type="button" onclick="openProjectModal(${project.id})" class="shrink-0 text-xs font-extrabold text-ofuqNavy hover:text-ofuqGold transition cursor-pointer">
-              التفاصيل ←
-            </button>
-          </div>
-        `;
-        projectsGrid.appendChild(card);
-      });
-    }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-ofuqNavy border border-ofuqNavy/15 hover:border-ofuqGold transition';
-        });
-        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-ofuqNavy text-ofuqGoldLight transition';
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    function openProjectModal(id) {
-      const p = ofuqProjects.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('modalProjectCategory').textContent = p.category;
-      document.getElementById('modalProjectTitle').textContent = p.title;
-      document.getElementById('modalProjectDesc').textContent = p.details;
-      document.getElementById('modalProjectStudent').textContent = p.student;
-
-      const imgEl = document.getElementById('modalProjectImage');
-      const placeholderEl = document.getElementById('modalProjectImagePlaceholder');
-      if (p.image && p.image.trim() !== '') {
-        imgEl.src = p.image;
-        imgEl.alt = p.title;
-        imgEl.classList.remove('hidden');
-        placeholderEl.classList.add('hidden');
-      } else {
-        imgEl.src = '';
-        imgEl.classList.add('hidden');
-        placeholderEl.classList.remove('hidden');
-      }
-
-      document.getElementById('projectModal').classList.remove('hidden');
-    }
-
-    function closeProjectModal() {
-      document.getElementById('projectModal').classList.add('hidden');
-    }
-
-    function handleMagazineOpen() {
-      const linkEl = document.getElementById('magazineFileLink');
-      if (linkEl) linkEl.href = MAGAZINE_FILE_URL;
-    }
-
-    function openMagazineModal() {
-      document.getElementById('magazineModal').classList.remove('hidden');
-    }
-
-    function closeMagazineModal() {
-      document.getElementById('magazineModal').classList.add('hidden');
-    }
-
-    function selectTrack(trackName) {
-      const select = document.getElementById('trackSelect');
-      if (select) select.value = trackName;
-    }
-
-    document.getElementById('ofuqRequestForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      document.getElementById('formSuccessMessage').classList.remove('hidden');
-      this.reset();
-    });
-
-    renderProjects('all');
-  </script>
-</body>
-</html>
+const ofuqProjects = [
+  {
+    id: 1,
+    title: "شركة الاتصالات السعودية (stc)",
+    category: "إدارة واتصال",
+    student: "رغد جاسم",
+    images: [
+      "IMG_3036.jpeg",
+      "IMG_3037.jpeg",
+      "IMG_3038.jpeg"
+    ],
+    image: "IMG_3036.jpeg",
+    summary: "تحليل إداري وتسويقي يستعرض الرؤية والرسالة، الهيكل التنظيمي، الوظائف الإدارية، والمزيج التسويقي.",
+    details: "دراسة تطبيقية لإحدى أبرز شركات الاتصالات والتقنية، مع ربط الممارسات الإدارية والتسويقية بالأثر المؤسسي."
+  },
+  {
+    id: 2,
+    title: "شركة بصحبة قهوة",
+    category: "هوية ومشاريع",
+    student: "رغد جاسم",
+    images: [
+      "IMG_3039.jpeg",
+      "IMG_3040.jpeg",
+      "IMG_3041.jpeg"
+    ],
+    image: "IMG_3039.jpeg",
+    summary: "مشروع تأسيس شركة ذات مسؤولية محدودة لمقهى مختص وتصميم بطاقة دعوة الافتتاح.",
+    details: "تحويل فكرة مقهى مختص إلى كيان مؤسسي منظم مع إعداد هوية تعريفية وتصاميم دعوة افتتاح تعكس روح الضيافة."
+  },
+  {
+    id: 3,
+    title: "قرية رجال ألمع التراثية",
+    category: "تراث وتاريخ",
+    student: "حنين المحمد",
+    images: [
+      "IMG_3048.jpeg",
+      "IMG_3049.jpeg",
+      "IMG_3050.jpeg"
+    ],
+    image: "IMG_3048.jpeg",
+    summary: "توثيق العمارة التراثية والهوية الثقافية لقرية رجال ألمع.",
+    details: "إبراز الطابع المعماري الفريد والتراث الأصيل لقرية رجال ألمع ضمن الهوية الثقافية."
+  },
+  {
+    id: 4,
+    title: "مقبرة نفر حرن بتاح في سقارة (أسرار الفن المصري)",
+    category: "فنون وآثار",
+    images: [
+      "IMG_3052.jpeg",
+      "IMG_3053.jpeg",
+      "IMG_3054.jpeg"
+    ],
+    image: "IMG_3052.jpeg",
+    summary: "استعراض أسرار الفن المصري القديم وتفاصيل مقبرة نفر حرن بتاح في سقارة.",
+    details: "قراءة بصرية وثقافية في النقوش والفنون المصرية القديمة في سقارة."
+  },
+  {
+    id: 5,
+    title: "أفران الحطب",
+    category: "تراث وهوية",
+    images: [
+      "IMG_3056.jpeg",
+      "IMG_3057.jpeg",
+      "IMG_3058.jpeg"
+    ],
+    image: "IMG_3056.jpeg",
+    summary: "توثيق تجربة أفران الحطب التقليدية وأثرها الثقافي.",
+    details: "استعراض تفاصيل أفران الحطب وما تمثله من تجربة أصيلة وحضور اجتماعي."
+  },
+  {
+    id: 6,
+    title: "مشروع معجون الأسنان",
+    category: "دراسة منتج",
+    images: [
+      "IMG_3060.jpeg",
+      "IMG_3061.jpeg",
+      "IMG_3062.jpeg"
+    ],
+    image: "IMG_3060.jpeg",
+    summary: "عرض وتحليل عناصر المشروع المرتبط بمنتج معجون الأسنان.",
+    details: "توثيق مخرجات وصور المشروع الخاص بمنتج معجون الأسنان."
+  },
+  {
+    id: 7,
+    title: "مشروع المتحف البريطاني",
+    category: "ثقافة ومتاحف",
+    images: [
+      "IMG_3064.jpeg",
+      "IMG_3065.jpeg",
+      "IMG_3066.jpeg"
+    ],
+    image: "IMG_3064.jpeg",
+    summary: "قراءة في تجربة المتحف البريطاني ودوره الثقافي والمعرفي.",
+    details: "استعراض مقتنيات وتجربة المتحف البريطاني ضمن ملف المشاريع."
+  },
+  {
+    id: 8,
+    title: "قهوة سمر",
+    category: "مشاريع وفعاليات",
+    images: [
+      "IMG_3067.jpeg",
+      "IMG_3068.jpeg",
+      "IMG_3069.jpeg"
+    ],
+    image: "IMG_3067.jpeg",
+    summary: "استعراض تفاصيل ومخرجات مشروع قهوة سمر.",
+    details: "توثيق هوية وتجربة مشروع قهوة سمر عبر الصور والمخرجات."
+  },
+  {
+    id: 9,
+    title: "الترفيه",
+    category: "فعاليات وترفيه",
+    images: [
+      "IMG_3072.jpeg",
+      "IMG_3073.jpeg",
+      "IMG_3074.jpeg"
+    ],
+    image: "IMG_3072.jpeg",
+    summary: "تسليط الضوء على جوانب قطاع الترفيه وتجارب الجمهور.",
+    details: "استعراض صور ومخرجات مشروع الترفيه."
+  },
+  {
+    id: 10,
+    title: "نادي التكوين",
+    category: "مبادرات وأندية",
+    images: [
+      "IMG_3076.jpeg",
+      "IMG_3077.jpeg",
+      "IMG_3078.jpeg"
+    ],
+    image: "IMG_3076.jpeg",
+    summary: "استعراض أنشطة ومبادرات نادي التكوين وأهدافه.",
+    details: "توثيق مشاركة ومخرجات نادي التكوين."
+  }
+];
