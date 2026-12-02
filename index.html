@@ -32,13 +32,20 @@
 <body class="bg-slate-50 text-slate-900 antialiased">
 
   <!-- الشريط العلوي -->
-  <header class="sticky top-0 z-40 bg-ofuqNavy text-white shadow-md">
+  <header class="sticky top-0 z-40 bg-ofuqNavy text-white shadow-md border-b border-amber-500/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 shrink-0">
-        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-sm">أفق</span>
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <!-- شعار مبادرة أفق -->
+        <span class="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-400/60 flex items-center justify-center shrink-0 group-hover:border-amber-400 transition">
+          <svg viewBox="0 0 36 36" class="w-6 h-6 text-amber-400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 24H31" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 24C10 19.5817 13.5817 16 18 16C22.4183 16 26 19.5817 26 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 7V11.5M10.5 10.5L13 13M25.5 10.5L23 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <div class="leading-tight">
-          <div class="font-extrabold text-sm sm:text-base">مبادرة أفق</div>
-          <div class="text-[11px] text-slate-300">هوية • اتصال • أثر</div>
+          <div class="font-extrabold text-sm sm:text-base text-white">أفق</div>
+          <div class="text-[11px] text-amber-300/90">أفق الاتصال والأثر • مبادرة إعلامية</div>
         </div>
       </a>
 
@@ -51,7 +58,7 @@
       </nav>
 
       <a href="#request" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition shrink-0">
-        قدمي فكرتك
+        اطلبي هويتك الآن
       </a>
     </div>
   </header>
@@ -59,8 +66,8 @@
   <main id="top">
     <!-- المقدمة -->
     <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-100">
-        <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full mb-3">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-amber-500/20">
+        <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full mb-3 border border-amber-200/70">
           مبادرة أفق • من الفكرة إلى الأثر
         </span>
         <h1 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">
@@ -75,22 +82,22 @@
     <!-- المسارات -->
     <section id="tracks" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
           <h2 class="font-extrabold text-base text-slate-900 mb-1">صناعة الهوية والرسالة</h2>
           <p class="text-xs text-slate-600 leading-relaxed mb-3">بناء الهوية الإعلامية والرسائل التوعوية للمبادرات والمشاريع.</p>
           <a href="#request" onclick="selectTrack('صناعة الهوية والرسالة')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
           <h2 class="font-extrabold text-base text-slate-900 mb-1">تنظيم الفعاليات</h2>
           <p class="text-xs text-slate-600 leading-relaxed mb-3">تخطيط وتنسيق الفعاليات والمبادرات الميدانية والطلابية.</p>
           <a href="#request" onclick="selectTrack('تنظيم الفعاليات')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
           <h2 class="font-extrabold text-base text-slate-900 mb-1">التصوير والإخراج والفلوقات</h2>
           <p class="text-xs text-slate-600 leading-relaxed mb-3">توثيق المبادرات والمشاريع بصرياً وإخراج محتوى إبداعي.</p>
           <a href="#request" onclick="selectTrack('التصوير والإخراج والفلوقات')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
           <h2 class="font-extrabold text-base text-slate-900 mb-1">الاتصال والمجلة</h2>
           <p class="text-xs text-slate-600 leading-relaxed mb-3">إعداد المحتوى التحريري والتقارير والمجلات التعريفية.</p>
           <a href="#request" onclick="selectTrack('الاتصال والمجلة')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
@@ -100,7 +107,7 @@
 
     <!-- قسم مجلة وكتيب أفق -->
     <section id="magazine" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-      <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-8 shadow-md border border-amber-500/20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <span class="inline-block text-xs font-bold bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full">
             مجلة وكتيب أفق • من الفكرة إلى الأثر
@@ -167,7 +174,7 @@
 
     <!-- قسم فريق أفق -->
     <section id="team" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-100 shadow-sm text-center">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm text-center">
         <span class="text-xs font-bold text-amber-700 block mb-1">نحن فريق أفق</span>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">فريق أفق</h2>
         <p class="text-sm text-slate-600 mb-8">نؤمن بأن لكل فكرة طموحة أفقاً أرحب حين تُصاغ رسالتها بوضوح وتُبرز هويتها بإتقان.</p>
@@ -201,27 +208,104 @@
       </div>
     </section>
 
-    <!-- نموذج تقديم الفكرة -->
+    <!-- نموذج طرح الفكرة وطلب الهوية المؤطّر -->
     <section id="request" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm">
-        <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-4">قدمي فكرتك الآن</h2>
-        <form id="ofuqRequestForm" class="space-y-4">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-amber-500/35 shadow-lg ring-4 ring-amber-500/5">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 px-3.5 py-1 rounded-full mb-3">
+            شاركينا فكرتك
+          </span>
+          <h2 class="text-xl sm:text-3xl font-black text-ofuqNavy mb-2">
+            قدّمي مشروعك أو اطلبي حقيبة الهوية الإعلامية
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            سواء كنتِ طالبة جامعية، أو صاحبة مشروع ناشئ، أو تقودين مبادرة ومقارنة طلابية، املئي البيانات التالية لتسجيل طلبك ضمن مبادرة «أفق».
+          </p>
+        </div>
+
+        <form id="ofuqRequestForm" class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input type="text" required placeholder="الاسم الكامل" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
-            <input type="email" required placeholder="البريد الإلكتروني" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5">الاسم الكامل *</label>
+              <input
+                type="text"
+                required
+                placeholder="مثال: سارة المنصور"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5">البريد الإلكتروني أو رقم التواصل *</label>
+              <input
+                type="text"
+                required
+                placeholder="name@example.com أو 05xxxxxxxx"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+              />
+            </div>
           </div>
-          <select id="trackSelect" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-amber-500">
-            <option value="">اختاري المسار المناسب</option>
-            <option value="صناعة الهوية والرسالة">صناعة الهوية والرسالة</option>
-            <option value="تنظيم الفعاليات">تنظيم الفعاليات</option>
-            <option value="التصوير والإخراج والفلوقات">التصوير والإخراج والفلوقات</option>
-            <option value="الاتصال والمجلة">الاتصال والمجلة</option>
-          </select>
-          <textarea rows="3" required placeholder="اكتبي نبذة عن فكرتك أو مشروعك..." class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500"></textarea>
-          <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition">
-            إرسال الطلب
-          </button>
-          <p id="formSuccessMessage" class="hidden text-sm font-bold text-emerald-700 bg-emerald-50 px-4 py-3 rounded-xl">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5">اسم المشروع أو المبادرة أو الفكرة *</label>
+              <input
+                type="text"
+                required
+                placeholder="مثال: مبادرة رواق الفكر الجامعية"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-1.5">المسار أو الحقيبة المطلوبة</label>
+              <select id="trackSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-amber-500">
+                <option value="">الهوية الإعلامية المتكاملة / اختاري المسار</option>
+                <option value="صناعة الهوية والرسالة">صناعة الهوية والرسالة</option>
+                <option value="تنظيم الفعاليات">تنظيم الفعاليات</option>
+                <option value="التصوير والإخراج والفلوقات">التصوير والإخراج والفلوقات</option>
+                <option value="الاتصال والمجلة">الاتصال والمجلة</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-2">الفئة أو مرحلة المشروع الحالية</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-amber-400 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700">
+                <input type="radio" name="stage" value="مبادرة أو فكرة طلابية" checked class="accent-ofuqNavy" />
+                <span>مبادرة أو فكرة طلابية</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-amber-400 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700">
+                <input type="radio" name="stage" value="مشروع لطالبة جامعية" class="accent-ofuqNavy" />
+                <span>مشروع لطالبة جامعية</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-amber-400 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700">
+                <input type="radio" name="stage" value="مشروع قائم يطور هويته" class="accent-ofuqNavy" />
+                <span>مشروع قائم يطور هويته</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-1.5">نبذة عن الفكرة وما الذي تطمحين إليه إعلامياً وتصميمياً *</label>
+            <textarea
+              rows="4"
+              required
+              placeholder="اكتبي نبذة عن فكرتك أو مشروعك، وأهدافك، والرسالة التي تودين إيصالها عبر الهوية والتصاميم..."
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+            ></textarea>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <button
+              type="submit"
+              class="bg-ofuqNavy hover:bg-slate-800 text-white font-extrabold text-sm px-7 py-3.5 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              إرسال طلب الهوية والفكرة
+            </button>
+            <span class="text-xs text-slate-500">تُراجع الطلبات من قِبل فريق مبادرة «أفق»</span>
+          </div>
+
+          <p id="formSuccessMessage" class="hidden text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-xl">
             تم استلام طلبك بنجاح، سيتواصل معكِ فريق أفق قريباً.
           </p>
         </form>
