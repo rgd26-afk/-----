@@ -35,8 +35,8 @@
   <header class="sticky top-0 z-40 bg-ofuqNavy text-white shadow-md border-b border-amber-500/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 shrink-0 group">
-        <!-- شعار مبادرة أفق -->
-        <span class="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-400/60 flex items-center justify-center shrink-0 group-hover:border-amber-400 transition">
+        <!-- شعار مبادرة أفق المربع -->
+        <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/70 flex items-center justify-center shrink-0 group-hover:border-amber-400 transition">
           <svg viewBox="0 0 36 36" class="w-6 h-6 text-amber-400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M5 24H31" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M10 24C10 19.5817 13.5817 16 18 16C22.4183 16 26 19.5817 26 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
@@ -44,8 +44,13 @@
           </svg>
         </span>
         <div class="leading-tight">
-          <div class="font-extrabold text-sm sm:text-base text-white">أفق</div>
-          <div class="text-[11px] text-amber-300/90">أفق الاتصال والأثر • مبادرة إعلامية</div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-white">أفق</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold bg-slate-800 text-slate-200 border border-slate-600/80 px-2 py-0.5 rounded-full">
+              حملة إعلامية
+            </span>
+          </div>
+          <div class="text-[11px] text-amber-300/90">مبادرة طالبات العلاقات العامة</div>
         </div>
       </a>
 
@@ -64,11 +69,11 @@
   </header>
 
   <main id="top">
-    <!-- المقدمة -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- المقدمة والرؤية والرسالة والقيم -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-amber-500/20">
         <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full mb-3 border border-amber-200/70">
-          مبادرة أفق • من الفكرة إلى الأثر
+          مبادرة طالبات العلاقات العامة • من الفكرة إلى الأثر
         </span>
         <h1 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">
           نمنح الأفكار الطموحة أفقاً إعلامياً وهوية واضحة
@@ -76,6 +81,41 @@
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">
           نؤمن بأن لكل فكرة طموحة أفقاً أرحب حين تُصاغ رسالتها بوضوح وتُبرز هويتها بإتقان عبر المشاريع الإعلامية، الهويات، التغطيات، والمبادرات الطلابية.
         </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- رؤيتنا -->
+        <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-7 border border-amber-500/25 shadow-sm">
+          <div class="inline-block text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full mb-3">
+            رؤيتنا
+          </div>
+          <p class="text-sm sm:text-base text-slate-100 leading-relaxed font-medium">
+            أن تكون أفق مساحة إعلامية داعمة للأفكار والمبادرات الطلابية، تسهم في إبرازها وتعزيز حضورها بصورة إبداعية ومهنية.
+          </p>
+        </div>
+
+        <!-- رسالتنا -->
+        <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-7 border border-amber-500/25 shadow-sm">
+          <div class="inline-block text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full mb-3">
+            رسالتنا
+          </div>
+          <p class="text-sm sm:text-base text-slate-100 leading-relaxed font-medium">
+            توظيف مهارات العلاقات العامة والتصميم الإعلامي لتقديم حلول اتصالية تساعد المشاريع والأفكار الطلابية على بناء هويتها والتواصل مع جمهورها بوضوح.
+          </p>
+        </div>
+
+        <!-- قيمنا -->
+        <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-7 border border-amber-500/25 shadow-sm">
+          <div class="inline-block text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full mb-3">
+            قيمنا
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-amber-300 mb-2">
+            الإبداع • المصداقية • التعاون • التمكين • المسؤولية
+          </p>
+          <p class="text-sm text-slate-100 leading-relaxed">
+            نقدّم أفكاراً مبتكرة، ونعبّر عن المشاريع بصدق، ونعمل مع صاحبات الأفكار لفهم احتياجاتهن.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -114,28 +154,30 @@
           </span>
           <h2 class="text-2xl sm:text-3xl font-black">تصفحي ملف مجلة وكتيب مبادرة «أفق»</h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            عند الضغط على فتح المجلة سيتم فتح ملف الكتيب والمجلة الخاص بنا مباشرةً (<code class="text-amber-300">./ofuq-magazine.pdf</code>).
+            يمكنكِ فتح ملف PDF مباشرة في تبويب جديد أو استعراضه ومعاينته داخل الصفحة عبر زر «معاينة وفتح المجلة».
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="openMagazineModal()"
+            class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl transition cursor-pointer"
+          >
+            <span>معاينة وفتح المجلة</span>
+            <span>📖</span>
+          </button>
           <a
             id="magazineFileLink"
             href="./ofuq-magazine.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="magazine-open-btn inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl transition"
+            download="ofuq-magazine.pdf"
+            class="magazine-open-btn inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm px-5 py-3 rounded-xl border border-slate-700 transition"
           >
-            <span>فتح ملف المجلة</span>
+            <span>فتح ملف PDF</span>
             <span>↗</span>
           </a>
-          <button
-            type="button"
-            onclick="openMagazineModal()"
-            class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm px-5 py-3 rounded-xl border border-slate-700 transition"
-          >
-            ملخص المحتوى
-          </button>
         </div>
       </div>
     </section>
@@ -314,7 +356,7 @@
   </main>
 
   <!-- نافذة تفاصيل المشروع وصوره الثلاث -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
         <div>
@@ -337,26 +379,35 @@
     </div>
   </div>
 
-  <!-- نافذة ملخص المجلة -->
-  <div id="magazineModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black text-slate-900">ملخص مجلة وكتيب مبادرة «أفق»</h3>
-        <button type="button" onclick="closeMagazineModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+  <!-- نافذة معاينة وفتح المجلة -->
+  <div id="magazineModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 bg-slate-50">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">مجلة وكتيب مبادرة «أفق»</h3>
+          <p class="text-xs text-slate-500">من الفكرة إلى الأثر • مبادرة طالبات العلاقات العامة</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            id="modalMagazineDirectLink"
+            href="./ofuq-magazine.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition"
+          >
+            فتح في تبويب جديد ↗
+          </a>
+          <button type="button" onclick="closeMagazineModal()" class="text-slate-500 hover:text-slate-800 text-xl font-bold px-2">✕</button>
+        </div>
       </div>
-      <p class="text-sm text-slate-600 leading-relaxed">
-        توثق المجلة والكتيب رؤية مبادرة أفق، مساراتها الإعلامية، وأبرز المشاريع والمخرجات الطلابية. يمكنكِ فتح ملف PDF الكامل مباشرة عبر الرابط أدناه.
-      </p>
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <button type="button" onclick="closeMagazineModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إغلاق</button>
-        <a
-          href="./ofuq-magazine.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="magazine-open-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950"
-        >
-          فتح ملف PDF ↗
-        </a>
+
+      <div class="flex-1 bg-slate-100 relative">
+        <iframe
+          id="magazineViewerFrame"
+          src=""
+          title="ملف مجلة مبادرة أفق"
+          class="w-full h-full border-0"
+        ></iframe>
       </div>
     </div>
   </div>
@@ -369,11 +420,7 @@
         id: 1,
         title: "هوية مبادرة أفق",
         category: "هوية ومشاريع",
-        images: [
-          "IMG_3036.jpeg",
-          "IMG_3037.jpeg",
-          "IMG_3038.jpeg"
-        ],
+        images: ["IMG_3036.jpeg", "IMG_3037.jpeg", "IMG_3038.jpeg"],
         image: "IMG_3036.jpeg",
         summary: "بناء الهوية البصرية والرسالة الإعلامية لمبادرة أفق.",
         details: "توثيق مخرجات الهوية البصرية وتطبيقاتها عبر صور المشروع."
@@ -382,11 +429,7 @@
         id: 2,
         title: "مشروع التواصل المؤسسي",
         category: "إدارة واتصال",
-        images: [
-          "IMG_3039.jpeg",
-          "IMG_3040.jpeg",
-          "IMG_3041.jpeg"
-        ],
+        images: ["IMG_3039.jpeg", "IMG_3040.jpeg", "IMG_3041.jpeg"],
         image: "IMG_3039.jpeg",
         summary: "تطوير أدوات الاتصال الداخلي والخارجي وبناء الرسائل الإعلامية.",
         details: "استعراض مخرجات ومواد التواصل المؤسسي للمبادرة."
@@ -395,11 +438,7 @@
         id: 3,
         title: "توثيق التراث والهوية",
         category: "تراث وتاريخ",
-        images: [
-          "IMG_3048.jpeg",
-          "IMG_3049.jpeg",
-          "IMG_3050.jpeg"
-        ],
+        images: ["IMG_3048.jpeg", "IMG_3049.jpeg", "IMG_3050.jpeg"],
         image: "IMG_3048.jpeg",
         summary: "إبراز الجوانب التراثية والثقافية بأسلوب إعلامي معاصر.",
         details: "توثيق الصور والمشاهد الخاصة بمشروع التراث والهوية."
@@ -408,11 +447,7 @@
         id: 4,
         title: "الوعي الاقتصادي والمالي",
         category: "توعية واقتصاد",
-        images: [
-          "IMG_3052.jpeg",
-          "IMG_3053.jpeg",
-          "IMG_3054.jpeg"
-        ],
+        images: ["IMG_3052.jpeg", "IMG_3053.jpeg", "IMG_3054.jpeg"],
         image: "IMG_3052.jpeg",
         summary: "نشر الوعي الاقتصادي والمالي بأسلوب مبسط ومؤثر.",
         details: "استعراض مخرجات حملة التوعية الاقتصادية."
@@ -421,11 +456,7 @@
         id: 5,
         title: "إدارة الفعاليات الميدانية",
         category: "إدارة واتصال",
-        images: [
-          "IMG_3056.jpeg",
-          "IMG_3057.jpeg",
-          "IMG_3058.jpeg"
-        ],
+        images: ["IMG_3056.jpeg", "IMG_3057.jpeg", "IMG_3058.jpeg"],
         image: "IMG_3056.jpeg",
         summary: "تخطيط وتنظيم الفعاليات والأنشطة الميدانية للطالبات.",
         details: "توثيق مراحل تنظيم وتنفيذ الفعاليات الميدانية."
@@ -434,11 +465,7 @@
         id: 6,
         title: "المحتوى المرئي والفلوقات",
         category: "هوية ومشاريع",
-        images: [
-          "IMG_3060.jpeg",
-          "IMG_3061.jpeg",
-          "IMG_3062.jpeg"
-        ],
+        images: ["IMG_3060.jpeg", "IMG_3061.jpeg", "IMG_3062.jpeg"],
         image: "IMG_3060.jpeg",
         summary: "إنتاج وتصوير وإخراج المواد المرئية والفلوقات التعريفية.",
         details: "استعراض لقطات ومخرجات التصوير والإخراج."
@@ -447,11 +474,7 @@
         id: 7,
         title: "ذاكرة المكان والمجتمع",
         category: "تراث وتاريخ",
-        images: [
-          "IMG_3064.jpeg",
-          "IMG_3065.jpeg",
-          "IMG_3066.jpeg"
-        ],
+        images: ["IMG_3064.jpeg", "IMG_3065.jpeg", "IMG_3066.jpeg"],
         image: "IMG_3064.jpeg",
         summary: "توثيق القصص والمشاهد المرتبطة بالمكان والمجتمع المحلي.",
         details: "توثيق صور المشروع ومخرجاته البصرية."
@@ -460,11 +483,7 @@
         id: 8,
         title: "مبادرات الأثر المجتمعي",
         category: "توعية واقتصاد",
-        images: [
-          "IMG_3067.jpeg",
-          "IMG_3068.jpeg",
-          "IMG_3069.jpeg"
-        ],
+        images: ["IMG_3067.jpeg", "IMG_3068.jpeg", "IMG_3069.jpeg"],
         image: "IMG_3067.jpeg",
         summary: "تسليط الضوء على المبادرات ذات الأثر المستدام والتنموي.",
         details: "استعراض نتائج ومخرجات مبادرات الأثر المجتمعي."
@@ -473,11 +492,7 @@
         id: 9,
         title: "الترفيه",
         category: "إدارة واتصال",
-        images: [
-          "IMG_3072.jpeg",
-          "IMG_3073.jpeg",
-          "IMG_3074.jpeg"
-        ],
+        images: ["IMG_3072.jpeg", "IMG_3073.jpeg", "IMG_3074.jpeg"],
         image: "IMG_3072.jpeg",
         summary: "تسليط الضوء على جوانب قطاع الترفيه وتجارب الجمهور.",
         details: "استعراض صور ومخرجات مشروع الترفيه."
@@ -486,11 +501,7 @@
         id: 10,
         title: "نادي التكوين",
         category: "هوية ومشاريع",
-        images: [
-          "IMG_3076.jpeg",
-          "IMG_3077.jpeg",
-          "IMG_3078.jpeg"
-        ],
+        images: ["IMG_3076.jpeg", "IMG_3077.jpeg", "IMG_3078.jpeg"],
         image: "IMG_3076.jpeg",
         summary: "استعراض أنشطة ومبادرات نادي التكوين وأهدافه.",
         details: "توثيق مشاركة ومخرجات نادي التكوين."
@@ -622,39 +633,22 @@
 
     function handleMagazineOpen() {
       const url = MAGAZINE_FILE_URL || './ofuq-magazine.pdf';
-
       const linkEl = document.getElementById('magazineFileLink');
       if (linkEl) {
         linkEl.setAttribute('href', url);
         linkEl.setAttribute('target', '_blank');
         linkEl.setAttribute('rel', 'noopener noreferrer');
       }
-
-      document.querySelectorAll('a, button').forEach((el) => {
-        const text = (el.textContent || '').trim();
-        const isMagazineControl =
-          el.id === 'magazineFileLink' ||
-          el.classList.contains('magazine-open-btn') ||
-          text.includes('فتح ملف المجلة') ||
-          text.includes('فتح ملف PDF');
-
-        if (isMagazineControl) {
-          if (el.tagName === 'A') {
-            el.setAttribute('href', url);
-            el.setAttribute('target', '_blank');
-            el.setAttribute('rel', 'noopener noreferrer');
-          } else {
-            el.onclick = function (e) {
-              e.preventDefault();
-              window.open(url, '_blank', 'noopener,noreferrer');
-            };
-          }
-        }
-      });
+      const directEl = document.getElementById('modalMagazineDirectLink');
+      if (directEl) {
+        directEl.setAttribute('href', url);
+      }
     }
 
     function openMagazineModal() {
       handleMagazineOpen();
+      const frame = document.getElementById('magazineViewerFrame');
+      if (frame) frame.src = MAGAZINE_FILE_URL;
       const modal = document.getElementById('magazineModal');
       if (modal) modal.classList.remove('hidden');
     }
@@ -662,6 +656,8 @@
     function closeMagazineModal() {
       const modal = document.getElementById('magazineModal');
       if (modal) modal.classList.add('hidden');
+      const frame = document.getElementById('magazineViewerFrame');
+      if (frame) frame.src = '';
     }
 
     function selectTrack(trackName) {
