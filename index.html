@@ -27,6 +27,9 @@
     body {
       font-family: 'Cairo', sans-serif;
     }
+    html {
+      scroll-behavior: smooth;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -55,11 +58,11 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-200">
+        <a href="#target" class="hover:text-amber-400 transition">الفئة المستهدفة</a>
         <a href="#about" class="hover:text-amber-400 transition">رؤيتنا ورسالتنا</a>
-        <a href="#tracks" class="hover:text-amber-400 transition">المسارات</a>
-        <a href="#magazine" class="hover:text-amber-400 transition">مجلة وكتيب أفق</a>
+        <a href="#tracks" class="hover:text-amber-400 transition">مسارات الدعم</a>
+        <a href="#magazine" class="hover:text-amber-400 transition">المجلة</a>
         <a href="#projects" class="hover:text-amber-400 transition">أعمالنا</a>
-        <a href="#team" class="hover:text-amber-400 transition">فريق أفق</a>
       </nav>
 
       <a href="#request" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition shrink-0">
@@ -69,22 +72,40 @@
   </header>
 
   <main id="top">
-    <!-- المقدمة والرؤية والرسالة والقيم -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-amber-500/20">
-        <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full mb-3 border border-amber-200/70">
+    <!-- الفئة المستهدفة: من نخدم في مبادرة أفق؟ -->
+    <section id="target" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+      <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-10 shadow-md border border-amber-500/25">
+        <span class="inline-block text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700 px-3.5 py-1 rounded-full mb-4">
+          الفئة المستهدفة
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-black mb-3">
+          من نخدم في مبادرة «أفق»؟
+        </h1>
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-4xl mb-6">
+          تستهدف مبادرة أفق طالبات الجامعة وصاحبات المشاريع والأفكار والمبادرات الطلابية، من خلال تقديم الدعم الإعلامي والتصميمي الذي يساعدهن على إبراز مشاريعهن بصورة احترافية، وبناء هوية إعلامية تعكس أهداف كل مشروع.
+        </p>
+        <a href="#request" class="inline-flex items-center gap-2 bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
+          <span>سجّلي مشروعك الآن</span>
+          <span>←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- رؤيتنا ورسالتنا وقيمنا -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-500/20">
+        <span class="inline-block text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full mb-2 border border-amber-200/70">
           مبادرة طالبات العلاقات العامة • من الفكرة إلى الأثر
         </span>
-        <h1 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">
+        <h2 class="text-xl sm:text-3xl font-black text-slate-900 mb-2">
           نمنح الأفكار الطموحة أفقاً إعلامياً وهوية واضحة
-        </h1>
+        </h2>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">
           نؤمن بأن لكل فكرة طموحة أفقاً أرحب حين تُصاغ رسالتها بوضوح وتُبرز هويتها بإتقان عبر المشاريع الإعلامية، الهويات، التغطيات، والمبادرات الطلابية.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- رؤيتنا -->
         <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-7 border border-amber-500/25 shadow-sm">
           <div class="inline-block text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full mb-3">
             رؤيتنا
@@ -94,7 +115,6 @@
           </p>
         </div>
 
-        <!-- رسالتنا -->
         <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-7 border border-amber-500/25 shadow-sm">
           <div class="inline-block text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full mb-3">
             رسالتنا
@@ -104,7 +124,6 @@
           </p>
         </div>
 
-        <!-- قيمنا -->
         <div class="bg-ofuqNavy text-white rounded-3xl p-6 sm:p-7 border border-amber-500/25 shadow-sm">
           <div class="inline-block text-xs font-bold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full mb-3">
             قيمنا
@@ -119,28 +138,108 @@
       </div>
     </section>
 
-    <!-- المسارات -->
-    <section id="tracks" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
-          <h2 class="font-extrabold text-base text-slate-900 mb-1">صناعة الهوية والرسالة</h2>
-          <p class="text-xs text-slate-600 leading-relaxed mb-3">بناء الهوية الإعلامية والرسائل التوعوية للمبادرات والمشاريع.</p>
-          <a href="#request" onclick="selectTrack('صناعة الهوية والرسالة')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
+    <!-- مخرجات الحملة: مسارات الدعم الثلاثة -->
+    <section id="tracks" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm">
+        <div class="mb-6">
+          <span class="inline-block text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80 px-3 py-1 rounded-full mb-2">
+            مخرجات الحملة
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-ofuqNavy mb-2">
+            الهوية الإعلامية والتصاميم المتكاملة
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl mb-4">
+            نقدّم لطالبات الجامعة وصاحبات المشاريع والمبادرات الطلابية حزم دعم إعلامي وتصميمي متناسقة، تجمع بين وضوح الرسالة الاتصالية وجماليات التصميم، مع إمكانية اختيار المسار الأنسب لطلبك في النموذج أدناه.
+          </p>
+          <div class="inline-block text-xs font-bold bg-slate-100 text-slate-700 px-4 py-2 rounded-full">
+            اختاري المسار المناسب أو ادمجي بين العناصر حسب احتياج فكرتك
+          </div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
-          <h2 class="font-extrabold text-base text-slate-900 mb-1">تنظيم الفعاليات</h2>
-          <p class="text-xs text-slate-600 leading-relaxed mb-3">تخطيط وتنسيق الفعاليات والمبادرات الميدانية والطلابية.</p>
-          <a href="#request" onclick="selectTrack('تنظيم الفعاليات')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
-          <h2 class="font-extrabold text-base text-slate-900 mb-1">التصوير والإخراج والفلوقات</h2>
-          <p class="text-xs text-slate-600 leading-relaxed mb-3">توثيق المبادرات والمشاريع بصرياً وإخراج محتوى إبداعي.</p>
-          <a href="#request" onclick="selectTrack('التصوير والإخراج والفلوقات')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400/70 shadow-sm transition">
-          <h2 class="font-extrabold text-base text-slate-900 mb-1">الاتصال والمجلة</h2>
-          <p class="text-xs text-slate-600 leading-relaxed mb-3">إعداد المحتوى التحريري والتقارير والمجلات التعريفية.</p>
-          <a href="#request" onclick="selectTrack('الاتصال والمجلة')" class="text-xs font-bold text-amber-700 hover:underline">اختيار المسار ←</a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- المسار الأول: حقيبة الهوية التعريفية -->
+          <div class="bg-slate-50/70 rounded-3xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-extrabold text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full">المسار الأول</span>
+                <span class="text-xs font-bold text-slate-500">مثالي للأفكار الجديدة</span>
+              </div>
+              <h3 class="text-xl font-black text-ofuqNavy mb-2">حقيبة الهوية التعريفية</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                تأسيس البذرة البصرية والاتصالية للفكرة لتظهر بصورة واضحة ومميزة منذ خطوتها الأولى.
+              </p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-6">
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-black">✓</span><span>تحديد لوحة الألوان والخطوط والروح البصرية للمشروع</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-black">✓</span><span>صياغة رسالة تعريفية مختصرة وجذابة (Elevator Pitch)</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-black">✓</span><span>تصميم بطاقة تعريفية أو بوستر إطلاق للفكرة</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="choosePackageInForm('حقيبة الهوية التعريفية')"
+              class="w-full bg-white hover:bg-amber-50 text-ofuqNavy font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl border border-slate-300 transition cursor-pointer"
+            >
+              اختيار هذا المسار في الطلب
+            </button>
+          </div>
+
+          <!-- المسار الثاني: الهوية الإعلامية المتكاملة -->
+          <div class="bg-ofuqNavy text-white rounded-3xl p-6 border-2 border-amber-400/70 shadow-lg flex flex-col justify-between relative">
+            <div>
+              <div class="text-center -mt-9 mb-3">
+                <span class="inline-block text-xs font-black bg-amber-300 text-slate-950 px-4 py-1 rounded-full shadow-xs">
+                  الأكثر تكاملاً
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-extrabold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full">المسار الثاني</span>
+                <span class="text-xs font-bold text-slate-300">إعلام + تصميم</span>
+              </div>
+              <h3 class="text-xl font-black text-amber-300 mb-2">الهوية الإعلامية المتكاملة</h3>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-5">
+                منظومة متكاملة توحّد الرسالة الاتصالية مع التصاميم الجاهزة للنشر والتعريف بالمشروع باحتراف.
+              </p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-100 mb-6">
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-black">✓</span><span>دليل هوية بصرية وإعلامية مبسّط ومتناسق</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-black">✓</span><span>مجموعة قوالب تصاميم لمنصات التواصل الاجتماعي</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-black">✓</span><span>كتابة نصوص تعريفية ومحتوى إعلامي أولي</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-black">✓</span><span>مواءمة النبرة الاتصالية مع طبيعة الجمهور المستهدف</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="choosePackageInForm('الهوية الإعلامية المتكاملة')"
+              class="w-full bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl transition cursor-pointer"
+            >
+              اختيار هذا المسار في الطلب
+            </button>
+          </div>
+
+          <!-- المسار الثالث: مواد الحملة والتعريف -->
+          <div class="bg-slate-50/70 rounded-3xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-extrabold text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full">المسار الثالث</span>
+                <span class="text-xs font-bold text-slate-500">للمشاريع الجاهزة للظهور</span>
+              </div>
+              <h3 class="text-xl font-black text-ofuqNavy mb-2">مواد الحملة والتعريف</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                تجهيز المواد الإعلامية والتصاميم الترويجية لدعم إطلاق مشروع أو مبادرة أو عرض فكرة.
+              </p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-6">
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-black">✓</span><span>تصاميم إعلانية وتعريفية متوافقة مع الهوية</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-black">✓</span><span>ملف تعريفي منظم لعرض الفكرة على الداعمين أو العملاء</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-600 font-black">✓</span><span>توجيه اتصالي حول كيفية تقديم المشروع بوضوح</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="choosePackageInForm('مواد الحملة والتعريف')"
+              class="w-full bg-white hover:bg-amber-50 text-ofuqNavy font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl border border-slate-300 transition cursor-pointer"
+            >
+              اختيار هذا المسار في الطلب
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -154,7 +253,7 @@
           </span>
           <h2 class="text-2xl sm:text-3xl font-black">تصفحي ملف مجلة وكتيب مبادرة «أفق»</h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            يمكنكِ فتح ملف PDF مباشرة في تبويب جديد أو استعراضه ومعاينته داخل الصفحة عبر زر «معاينة وفتح المجلة».
+            يمكنكِ فتح ملف PDF مباشرة في تبويب جديد أو معاينته داخل الصفحة عبر زر «معاينة وفتح المجلة».
           </p>
         </div>
 
@@ -172,7 +271,6 @@
             href="./ofuq-magazine.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            download="ofuq-magazine.pdf"
             class="magazine-open-btn inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm px-5 py-3 rounded-xl border border-slate-700 transition"
           >
             <span>فتح ملف PDF</span>
@@ -301,6 +399,9 @@
               <label class="block text-xs font-extrabold text-slate-800 mb-1.5">المسار أو الحقيبة المطلوبة</label>
               <select id="trackSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-amber-500">
                 <option value="">الهوية الإعلامية المتكاملة / اختاري المسار</option>
+                <option value="حقيبة الهوية التعريفية">حقيبة الهوية التعريفية</option>
+                <option value="الهوية الإعلامية المتكاملة">الهوية الإعلامية المتكاملة</option>
+                <option value="مواد الحملة والتعريف">مواد الحملة والتعريف</option>
                 <option value="صناعة الهوية والرسالة">صناعة الهوية والرسالة</option>
                 <option value="تنظيم الفعاليات">تنظيم الفعاليات</option>
                 <option value="التصوير والإخراج والفلوقات">التصوير والإخراج والفلوقات</option>
@@ -660,9 +761,11 @@
       if (frame) frame.src = '';
     }
 
-    function selectTrack(trackName) {
+    function choosePackageInForm(packageName) {
       const select = document.getElementById('trackSelect');
-      if (select) select.value = trackName;
+      if (select) select.value = packageName;
+      const reqSection = document.getElementById('request');
+      if (reqSection) reqSection.scrollIntoView({ behavior: 'smooth' });
     }
 
     document.querySelectorAll('.filter-btn').forEach((btn) => {
